@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future-Proof Career Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #13161d;
+  --surface2: #1a1e28;
+  --border: #252a38;
+  --gold: #c9a84c;
+  --gold-light: #e4c97e;
+  --gold-dim: rgba(201,168,76,0.15);
+  --text: #e8eaf0;
+  --muted: #7a8099;
+  --accent: #4a9eff;
+  --green: #3ecf8e;
+  --red: #ff6b6b;
+  --amber: #ffb347;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  position: relative;
+  padding: 60px 40px 50px;
+  text-align: center;
+  background: linear-gradient(180deg, #0a0c10 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 300px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.site-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -1px;
+}
+.site-header h1 span { color: var(--gold); }
+.site-header p {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 580px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.stat {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── NAV TABS ─── */
+.tabs-container {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,15,20,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-container::-webkit-scrollbar { display: none; }
+
+.tabs {
+  display: flex;
+  gap: 0;
+  min-width: max-content;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+.tab-icon {
+  font-size: 16px;
+}
+.tab-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-radius: 10px;
+  padding: 2px 7px;
+}
+.tab-btn.active .tab-count {
+  background: var(--gold);
+  color: #000;
+}
+
+/* ─── CONTENT AREA ─── */
+.content-area {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+}
+
+.section {
+  display: none;
+}
+.section.active {
+  display: block;
+  animation: fadeIn 0.35s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.section-header::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--gold);
+  border-radius: 4px 0 0 4px;
+}
+.section-emoji { font-size: 36px; }
+.section-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.section-info p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 700px;
+}
+.section-badge {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ─── TABLE WRAPPER ─── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 13px;
+}
+thead tr { background: var(--surface2); }
+thead th {
+  padding: 14px 16px;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody tr { border-bottom: 1px solid rgba(37,42,56,0.7); transition: background 0.15s; }
+tbody tr:hover { background: rgba(201,168,76,0.04); }
+tbody tr:last-child { border-bottom: none; }
+tbody td { padding: 13px 16px; vertical-align: top; line-height: 1.6; color: var(--text); }
+
+.num-col { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); text-align: center; min-width: 36px; }
+.career-name { font-weight: 600; font-size: 13.5px; color: #fff; }
+.career-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.roadmap-cell { font-size: 12px; line-height: 1.75; min-width: 260px; }
+.roadmap-cell b { color: var(--gold-light); }
+.colleges-cell { font-size: 12px; color: #b0b8cc; min-width: 180px; }
+.online-cell { font-size: 12px; min-width: 160px; }
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+.b-health    { background: rgba(62,207,142,0.15); color: #3ecf8e; }
+.b-eng       { background: rgba(74,158,255,0.15); color: #4a9eff; }
+.b-arch      { background: rgba(167,139,250,0.15); color: #a78bfa; }
+.b-finance   { background: rgba(201,168,76,0.15); color: var(--gold); }
+.b-law       { background: rgba(255,107,107,0.15); color: #ff6b6b; }
+.b-mgmt      { background: rgba(6,182,212,0.15); color: #06b6d4; }
+.b-govt      { background: rgba(251,146,60,0.15); color: #fb923c; }
+.b-edu       { background: rgba(134,239,172,0.15); color: #86efac; }
+.b-psych     { background: rgba(244,114,182,0.15); color: #f472b6; }
+.b-media     { background: rgba(165,180,252,0.15); color: #a5b4fc; }
+.b-green     { background: rgba(74,222,128,0.15); color: #4ade80; }
+.b-agri      { background: rgba(187,247,208,0.15); color: #bbf7d0; }
+.b-hosp      { background: rgba(253,230,138,0.15); color: #fde68a; }
+.b-research  { background: rgba(147,197,253,0.15); color: #93c5fd; }
+.b-emerging  { background: rgba(240,171,252,0.15); color: #f0abfc; }
+.b-defense   { background: rgba(255,99,99,0.15); color: #ff6363; }
+.b-aviation  { background: rgba(100,200,255,0.15); color: #64c8ff; }
+.b-sports    { background: rgba(255,165,0,0.15); color: #ffa500; }
+
+.risk-vlow { color: #3ecf8e; font-weight: 700; font-size: 12px; }
+.risk-low  { color: #4a9eff; font-weight: 700; font-size: 12px; }
+.risk-mod  { color: var(--amber); font-weight: 700; font-size: 12px; }
+.abroad-yes  { color: #3ecf8e; font-weight: 600; font-size: 12px; }
+.abroad-cond { color: var(--amber); font-weight: 600; font-size: 12px; }
+.abroad-lim  { color: #ff6b6b; font-weight: 600; font-size: 12px; }
+
+/* Online icons */
+.ol-yes  { color: #3ecf8e; }
+.ol-no   { color: #ff6b6b; }
+.ol-part { color: var(--amber); }
+
+/* ─── TABLE 3 & 4 SPECIFIC ─── */
+.cost-cell { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--gold); }
+.scope-tag {
+  display: inline-block;
+  background: rgba(62,207,142,0.1);
+  color: #3ecf8e;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  margin: 2px 2px 2px 0;
+}
+.step-pill {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  margin: 2px;
+  color: #ccd;
+}
+.arrow-sep { color: var(--gold); font-size: 12px; margin: 0 2px; }
+
+/* ─── SECTION 5 (Emerging) custom highlight ─── */
+.emerging-row { background: rgba(240,171,252,0.025) !important; }
+
+/* ─── LEGEND ─── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend strong { color: var(--text); margin-right: 6px; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+
+/* ─── FOOTER ─── */
+.site-footer {
+  text-align: center;
+  padding: 32px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.site-footer span { color: var(--gold); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .site-header { padding: 40px 20px 36px; }
+  .section-header { flex-direction: column; padding: 20px; }
+  .section-badge { margin-left: 0; }
+  .content-area { padding: 20px 12px 40px; }
+  table { font-size: 12px; }
+  tbody td { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--                        HEADER                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-tag">Career Intelligence Atlas · 2025–2035</div>
+  <h1>Future-Proof <span>Career Guide</span></h1>
+  <p>A complete multi-source reference covering 110+ careers across 15+ domains — with roadmaps, colleges, online options, AI resistance ratings, and abroad potential. Non-IT focused.</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">110+</div><div class="stat-label">Careers Covered</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Domains</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Research Views</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">IT Jobs</div></div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--                      NAV TABS                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<nav class="tabs-container">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showSection('s1',this)">
+      <span class="tab-icon">🗂️</span> Master Career Directory <span class="tab-count">82</span>
+    </button>
+    <button class="tab-btn" onclick="showSection('s2',this)">
+      <span class="tab-icon">💰</span> Cost & Scope Analysis <span class="tab-count">20</span>
+    </button>
+    <button class="tab-btn" onclick="showSection('s3',this)">
+      <span class="tab-icon">🌿</span> Allied Health & Green <span class="tab-count">10</span>
+    </button>
+    <button class="tab-btn" onclick="showSection('s4',this)">
+      <span class="tab-icon">📊</span> Strategic Career Fields <span class="tab-count">7</span>
+    </button>
+    <button class="tab-btn" onclick="showSection('s5',this)">
+      <span class="tab-icon">🚀</span> Emerging Frontier Careers <span class="tab-count">15</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--                     CONTENT AREA                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="content-area">
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 1 : Master Career Directory (82 careers)        -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="section active" id="s1">
+  <div class="section-header">
+    <div class="section-emoji">🗂️</div>
+    <div class="section-info">
+      <h2>Master Career Directory</h2>
+      <p>The most comprehensive table — 82 thoroughly researched, non-IT careers with step-by-step roadmaps, top Indian colleges, online degree availability, AI replacement risk, and abroad achievability. The definitive reference for your decision-making.</p>
+    </div>
+    <div class="section-badge">Source: Primary Research</div>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="risk-vlow">■</span> Very Low AI Risk</span>
+    <span class="legend-item"><span class="risk-low">■</span> Low AI Risk</span>
+    <span class="legend-item"><span class="risk-mod">■</span> Moderate AI Risk</span>
+    <span class="legend-item"><span class="abroad-yes">●</span> Abroad: Yes</span>
+    <span class="legend-item"><span class="abroad-cond">●</span> With Licensing</span>
+    <span class="legend-item"><span class="abroad-lim">●</span> Limited</span>
+    <span class="legend-item"><span class="ol-yes">✅</span> Online Available</span>
+    <span class="legend-item"><span class="ol-part">⚠️</span> Partial</span>
+    <span class="legend-item"><span class="ol-no">❌</span> Not Possible</span>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Career / Job Title</th>
+        <th>Category</th>
+        <th>Min. Education</th>
+        <th>Roadmap</th>
+        <th>Top Colleges (India)</th>
+        <th>Online Option</th>
+        <th>Abroad?</th>
+        <th>AI Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<!-- HEALTHCARE -->
+<tr><td class="num-col">1</td><td><div class="career-name">Doctor (MBBS / General Physician)</div></td><td><span class="badge b-health">Healthcare</span></td><td>MBBS (5.5 yrs)</td><td class="roadmap-cell"><b>1.</b> NEET-UG → Govt Medical College · <b>2.</b> MBBS 4.5 yrs + 1 yr internship · <b>3.</b> NMC registration → Practice · <b>Opt:</b> MD/MS via NEET-PG · <b>Income:</b> ₹8–20 LPA → ₹1 Cr+ (specialist)</td><td class="colleges-cell">AIIMS (Delhi/Bhopal), JIPMER, AFMC, CMC Vellore, Seth GS, Grant Medical</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">USMLE/PLAB/AMC/DHA</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">2</td><td><div class="career-name">Specialist Doctor</div><div class="career-sub">Surgeon · Cardiologist · Dermatologist · Psychiatrist</div></td><td><span class="badge b-health">Healthcare</span></td><td>MBBS + MD/MS (3 yrs)</td><td class="roadmap-cell"><b>1.</b> MBBS → NEET-PG → MD/MS · <b>2.</b> Super-specialty: DM/MCh via NEET-SS · <b>3.</b> Fellowship → Specialist practice · <b>Income:</b> ₹25 LPA–₹2 Cr+</td><td class="colleges-cell">AIIMS PG, PGI Chandigarh, NIMHANS, Sree Chitra, JIPMER</td><td class="ol-no">❌ Not possible</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">USMLE Step 3, GMC UK</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">3</td><td><div class="career-name">Dentist (BDS / MDS)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BDS (4 + 1 yr)</td><td class="roadmap-cell"><b>1.</b> NEET-UG → BDS · <b>2.</b> DCI registration · <b>3.</b> MDS via NEET-MDS for specialization · <b>Specialties:</b> Ortho, Oral Surgery, Perio · <b>Income:</b> ₹5–25 LPA</td><td class="colleges-cell">Maulana Azad Dental, Manipal Dental, SDM Dharwad, SRM Dental, KLE Belagavi</td><td class="ol-no">❌ Not possible</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NBDE USA / OSCE UK / ADC Australia</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">4</td><td><div class="career-name">Pharmacist</div></td><td><span class="badge b-health">Healthcare</span></td><td>B.Pharm (4 yrs)</td><td class="roadmap-cell"><b>1.</b> B.Pharm via 10+2 PCB/PCM · <b>2.</b> PCI registration → Hospital/Retail · <b>3.</b> M.Pharm (2 yrs) → Research/Regulatory · <b>Or:</b> Pharm.D (6 yrs) clinical · <b>Income:</b> ₹3–15 LPA</td><td class="colleges-cell">JSS Mysore, Manipal, BITS Pilani, Amrita, ICT Mumbai, NIPERs</td><td class="ol-part">⚠️ M.Pharm online: Amity, LPU</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NAPLEX / GPhC UK / KAPS Aus</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">5</td><td><div class="career-name">Physiotherapist (BPT / MPT)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BPT (4.5 yrs)</td><td class="roadmap-cell"><b>1.</b> BPT via 10+2 PCB · <b>2.</b> IAP registration · <b>3.</b> MPT – Ortho, Neuro, Sports · <b>4.</b> PhD or private clinic · <b>Income:</b> ₹3–20 LPA India; abroad ₹30–80 LPA</td><td class="colleges-cell">AIIMS, CMC Vellore, Manipal, Amrita, JIPMER, MGM, DY Patil</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NPTE USA / CSP UK / AHPRA Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">6</td><td><div class="career-name">Nurse (BSc Nursing / MSc)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BSc Nursing (4 yrs)</td><td class="roadmap-cell"><b>1.</b> BSc Nursing via NEET/state entrance · <b>2.</b> INC registration → Hospital · <b>3.</b> MSc Nursing (2 yrs) – specialization · <b>Income:</b> ₹3–10 LPA India; £35–55K UK; $60–80K USA</td><td class="colleges-cell">AIIMS, JIPMER, CMC Vellore, NIMHANS, Manipal, Amrita, PGIMER</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-yes">Yes – HIGH demand</span><br><small style="color:var(--muted)">NCLEX / NMC-OSCE UK / HAAD UAE</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">7</td><td><div class="career-name">Veterinarian (BVSc & AH)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BVSc (5.5 yrs)</td><td class="roadmap-cell"><b>1.</b> NEET-UG → BVSc & AH · <b>2.</b> VCI registration → Private/Govt · <b>3.</b> MVSc (2 yrs) – Animal Surgery, Pathology · <b>Income:</b> ₹4–15 LPA; abroad ₹30–60 LPA</td><td class="colleges-cell">ICAR-IVRI Bareilly, TANUVAS, Bombay Vet College, GADVASU, KVAFSU</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NAVLE USA / RCVS UK</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">8</td><td><div class="career-name">Public Health Officer / Epidemiologist</div></td><td><span class="badge b-health">Healthcare</span></td><td>MBBS or BSc + MPH</td><td class="roadmap-cell"><b>1.</b> MBBS → DPH/MPH OR BSc Life Sciences → MPH · <b>2.</b> WHO, UNICEF, ICMR, State Health Depts · <b>3.</b> DrPH/PhD for senior policy roles · <b>Income:</b> ₹5–18 LPA; ₹50–90 LPA (WHO/UN)</td><td class="colleges-cell">AIIMS MPH, TISS, IIPH Hyd/Delhi/Gandhinagar, PGIMER, AFMC Pune</td><td class="ol-yes">✅ Johns Hopkins, Harvard Coursera MPH; IGNOU</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">WHO, Gates Foundation, global NGOs</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">9</td><td><div class="career-name">Nutritionist / Dietitian</div></td><td><span class="badge b-health">Healthcare</span></td><td>BSc Nutrition (3 yrs)</td><td class="roadmap-cell"><b>1.</b> BSc Food & Nutrition/Home Science · <b>2.</b> MSc Dietetics or PG Diploma Dietetics · <b>3.</b> IDA membership → Hospital/Sports/Clinical · <b>Income:</b> ₹3–15 LPA; growing with wellness boom</td><td class="colleges-cell">Lady Irwin Delhi, Manipal, SNDT Mumbai, Amrita, Avinashilingam Coimbatore</td><td class="ol-yes">✅ PG Diploma Dietetics – IGNOU, Amity</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">RD exam USA/UK/Canada</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">10</td><td><div class="career-name">Occupational Therapist (BOT / MOT)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BOT (4.5 yrs)</td><td class="roadmap-cell"><b>1.</b> BOT · <b>2.</b> AIOTA registration → Hospital/Rehab · <b>3.</b> MOT – Pediatrics, Mental Health, Neuro OT · <b>Income:</b> ₹3–12 LPA India; ₹40–80 LPA UK/Canada</td><td class="colleges-cell">AIIMS, CMC Vellore, NIMHANS Bangalore, Manipal, DY Patil</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NBCOT USA / HCPC UK / AHPRA Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">11</td><td><div class="career-name">Biomedical Engineer</div></td><td><span class="badge b-health">Healthcare</span></td><td>BE Biomedical (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BE Biomedical Engineering · <b>2.</b> MTech/MS Biomedical for R&D · <b>3.</b> Siemens Healthineers, GE Healthcare, Abbott · <b>Income:</b> ₹5–20 LPA; abroad ₹40–90 LPA</td><td class="colleges-cell">IIT Bombay/Kharagpur/Hyderabad, Manipal, VIT, SRM, BITS Pilani</td><td class="ol-yes">✅ MS Biomedical – Coursera (Georgia Tech, Duke)</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA (FDA), Germany, Singapore</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">12</td><td><div class="career-name">Speech Language Pathologist (SLP)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BASLP (4 yrs)</td><td class="roadmap-cell"><b>1.</b> BASLP (4 yrs) · <b>2.</b> RCI registration → Hospitals/Schools · <b>3.</b> MASLP – Pediatric SLP, Fluency, AAC · <b>Income:</b> ₹4–15 LPA India; ₹40–90 LPA USA/UK/Aus</td><td class="colleges-cell">AIIMS, AYJNISHD (govt top), Sri Ramachandra, Amrita, Manipal</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-yes">Yes – Shortage</span><br><small style="color:var(--muted)">ASHA CCC / HCPC UK / SPA Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">13</td><td><div class="career-name">Ayurvedic Doctor (BAMS)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BAMS (5.5 yrs)</td><td class="roadmap-cell"><b>1.</b> NEET-UG → BAMS · <b>2.</b> AYUSH Council registration · <b>3.</b> MD Ayurveda via AIAPGET · <b>4.</b> Wellness centers, AYUSH hospitals, herbal exports · <b>Income:</b> ₹4–20 LPA; growing demand in EU/USA</td><td class="colleges-cell">BHU Ayurveda, Gujarat Ayurved Univ, NIA Jaipur, SDM Udupi, IPGT&RA</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Netherlands, Germany, UK wellness; NAMA USA</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">14</td><td><div class="career-name">Radiographer / Medical Imaging Technologist</div></td><td><span class="badge b-health">Healthcare</span></td><td>BSc Radiology / DMRIT</td><td class="roadmap-cell"><b>1.</b> BSc MIT (4 yrs) or DMRIT Diploma (2 yrs) · <b>2.</b> Paramedical Council registration · <b>3.</b> Apollo, Narayana, Dr Lal Path · <b>Income:</b> ₹3–12 LPA; ₹30–80 LPA UK/Aus</td><td class="colleges-cell">AIIMS, CMC Vellore, JIPMER, Manipal, KIMS, SRM Medical</td><td class="ol-no">❌ Clinical mandatory</td><td><span class="abroad-yes">Yes – Extreme shortage</span><br><small style="color:var(--muted)">ARRT USA / HPC UK / AHPRA Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">15</td><td><div class="career-name">Genetic Counselor</div></td><td><span class="badge b-health">Healthcare</span></td><td>BSc Genetics + MSc Genetic Counseling</td><td class="roadmap-cell"><b>1.</b> BSc Genetics/Biotechnology · <b>2.</b> MSc Human Genetics · <b>3.</b> ABGC exam for USA · <b>4.</b> IVF clinics, cancer genetics, prenatal diagnostics · <b>Income:</b> ₹5–15 LPA India; ₹60–120 LPA USA</td><td class="colleges-cell">PGIMER, AIIMS, Kasturba Medical College, St. John's Bangalore, CMC Vellore</td><td class="ol-part">⚠️ Partial – ABGC prep online</td><td><span class="abroad-yes">Yes – High demand</span><br><small style="color:var(--muted)">USA/Canada/UK – personalized medicine growing</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<!-- ENGINEERING -->
+<tr><td class="num-col">16</td><td><div class="career-name">Civil Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE/BTech Civil (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BTech Civil · <b>2.</b> GATE → MTech IITs/NITs or direct infra job · <b>3.</b> L&T, NHAI, PWD, Railways · <b>4.</b> MBA for management roles · <b>Income:</b> ₹4–20 LPA; ₹35–90 LPA abroad</td><td class="colleges-cell">IITs, NITs (Trichy, Warangal), BITS Pilani, COEP Pune, BMS Bangalore, PSG</td><td class="ol-yes">✅ MTech Civil – IIT Madras NPTEL; BITS WI</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">PE USA / CEng UK / Engineers Australia</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">17</td><td><div class="career-name">Structural Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Civil + MTech Structural</td><td class="roadmap-cell"><b>1.</b> BTech Civil → GATE → MTech Structural · <b>2.</b> STUP, Arup, WSP, Jacobs consulting firms · <b>3.</b> High-rises, bridges, infra · <b>4.</b> IStructE UK Chartered · <b>Income:</b> ₹6–25 LPA; ₹50–100 LPA UK/ME</td><td class="colleges-cell">IIT Delhi/Bombay/Madras/Roorkee (Structural MTech), NIT Trichy, VJTI Mumbai</td><td class="ol-yes">✅ BITS WI; IStructE self-study</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UAE, UK, Australia, Canada – high infra demand</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">18</td><td><div class="career-name">Mechanical Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE/BTech Mechanical (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BTech Mechanical · <b>2.</b> Domain: Auto, HVAC, Thermal, Manufacturing, Aerospace · <b>3.</b> Tata Motors, Mahindra, Bosch, ISRO, HAL · <b>4.</b> MTech or MBA Ops · <b>Income:</b> ₹4–18 LPA; abroad ₹40–100 LPA</td><td class="colleges-cell">IITs, NITs, BITS Pilani, BMS, Thapar, PSG, SRM, VIT</td><td class="ol-yes">✅ MTech – IIT Madras online; BITS WI</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Germany (auto), USA (aerospace), Canada, Aus</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">19</td><td><div class="career-name">Electrical Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE/BTech Electrical (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BTech EEE · <b>2.</b> Power systems, renewables, control, high voltage · <b>3.</b> BHEL, NTPC, Powergrid, ABB, Siemens · <b>4.</b> MTech Power Systems via GATE · <b>Income:</b> ₹4–20 LPA; abroad ₹40–90 LPA</td><td class="colleges-cell">IIT Bombay/Madras/Delhi, NIT Warangal/Trichy, BITS, Jadavpur, COEP</td><td class="ol-yes">✅ MTech EE – IIT Bombay NPTEL; BITS WI</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Australia, Canada, Germany, Middle East</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">20</td><td><div class="career-name">Chemical Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE/BTech Chemical (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BTech Chemical · <b>2.</b> Oil & Gas (ONGC, Reliance), Pharma, Fertilizers, Polymers · <b>3.</b> MTech via GATE or MBA for process mgmt · <b>4.</b> Six Sigma / Chartered Engineer · <b>Income:</b> ₹5–20 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">IIT Bombay/Madras/Kharagpur/Roorkee, NIT Warangal, ICT Mumbai</td><td class="ol-yes">✅ MTech Chemical – BITS WI; Coursera certs</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA, Canada, Middle East petrochemical</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">21</td><td><div class="career-name">Aerospace / Aeronautical Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Aerospace (4 yrs)</td><td class="roadmap-cell"><b>1.</b> JEE → BTech Aerospace · <b>2.</b> ISRO, DRDO, HAL, IAF civilian, Airlines · <b>3.</b> MTech/MS abroad – R&D, propulsion, avionics · <b>4.</b> GATE + ISRO recruitment · <b>Income:</b> ₹6–25 LPA; abroad ₹60–150 LPA</td><td class="colleges-cell">IIT Bombay/Madras/Kanpur (Aerospace), IISc, MIT Manipal, PEC Chandigarh</td><td class="ol-part">⚠️ MS Aerospace partial online; MIT OCW self-study</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Boeing, Airbus, NASA, SpaceX hire globally</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">22</td><td><div class="career-name">Environmental Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Civil/Environmental</td><td class="roadmap-cell"><b>1.</b> BTech Environmental/Civil · <b>2.</b> MTech Env Eng via GATE or MSc Env Science · <b>3.</b> CPCB, SPCB, ERM, Jacobs, World Bank, MoEFCC · <b>Income:</b> ₹4–18 LPA; abroad ₹40–90 LPA</td><td class="colleges-cell">IIT Delhi/Bombay/Roorkee, NEERI Nagpur, NIT Calicut, Jadavpur</td><td class="ol-yes">✅ MSc Env Management – Coursera (Duke, Michigan), IGNOU</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">EU Green Deal creating massive demand</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">23</td><td><div class="career-name">Petroleum / Oil & Gas Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Petroleum/Chemical</td><td class="roadmap-cell"><b>1.</b> BTech Petroleum/Chemical · <b>2.</b> ONGC, Cairn, SLB, Halliburton, BPCL · <b>3.</b> MTech Petroleum – IIT ISM Dhanbad · <b>Income:</b> ₹8–35 LPA India; ₹80–200 LPA Middle East/USA</td><td class="colleges-cell">IIT (ISM) Dhanbad (best India), Univ of Petroleum Dehradun, IIT Bombay Chemical</td><td class="ol-part">⚠️ SPE (Society of Petroleum Engrs) short courses online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Saudi, UAE, Qatar, USA, Norway – very high pay</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">24</td><td><div class="career-name">Marine / Naval Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Marine Engineering (4 yrs)</td><td class="roadmap-cell"><b>1.</b> BTech Marine Engineering (IMU affiliated) · <b>2.</b> Sea cadetship → MMD competency exams · <b>3.</b> 4th Engineer → Chief Engineer (8–12 yrs) · <b>Income:</b> ₹4–8 LPA (Jr) → ₹50–120 LPA (Chief Engr)</td><td class="colleges-cell">IMU Chennai, Tolani Maritime, MERI Kolkata, SCI Academy Mumbai</td><td class="ol-no">❌ Sea training mandatory</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">STCW recognized globally; work on global vessels</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">25</td><td><div class="career-name">Quality Engineer / Six Sigma Professional</div></td><td><span class="badge b-eng">Engineering</span></td><td>Any Engineering + Six Sigma cert</td><td class="roadmap-cell"><b>1.</b> BTech any branch → Manufacturing/Operations · <b>2.</b> Six Sigma Green Belt (3–6 months) · <b>3.</b> Black Belt + ASQ CQE · <b>4.</b> Tata, Mahindra, Honda, FMCG, Pharma · <b>Income:</b> ₹5–25 LPA; abroad ₹50–100 LPA</td><td class="colleges-cell">Any engineering college; ASQ/IASSC for certs; BITS WI continuing ed</td><td class="ol-yes">✅ Six Sigma Green/Black – Simplilearn, Coursera, ASQ online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Germany, Japan, USA manufacturing hubs</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">26</td><td><div class="career-name">Quantity Surveyor / Cost Engineer</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Civil + MRICS cert</td><td class="roadmap-cell"><b>1.</b> BTech Civil → construction estimation jobs · <b>2.</b> RICS APC pathway → MRICS designation · <b>3.</b> Real estate, infrastructure, oil & gas cost mgmt · <b>Income:</b> ₹5–20 LPA India; ₹60–150 LPA UK/UAE/Aus</td><td class="colleges-cell">Any civil engineering college; RICS School (Amity partnership)</td><td class="ol-yes">✅ RICS online APC prep; CostX/Candy software certifications</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK, UAE, Singapore, Australia actively recruit Indians</small></td><td class="risk-low">Low</td></tr>
+
+<!-- ARCHITECTURE -->
+<tr><td class="num-col">27</td><td><div class="career-name">Architect</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Arch (5 yrs)</td><td class="roadmap-cell"><b>1.</b> NATA/JEE Paper 2 → B.Arch (5 yrs) · <b>2.</b> CoA registration · <b>3.</b> 2 yrs firm experience → CoA Associate · <b>4.</b> M.Arch abroad – Urban Design, Sustainable Arch · <b>Income:</b> ₹4–25 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">SPA Delhi/Bhopal, CEPT Ahmedabad, IIT Kharagpur/Roorkee, NIT Trichy, Chandigarh CoA</td><td class="ol-part">⚠️ AutoCAD, Revit, SketchUp certs online</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">ARB UK / RAIA Aus / AIA USA – conversion exams</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">28</td><td><div class="career-name">Urban / Town Planner</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Arch or BE Civil + M.Plan</td><td class="roadmap-cell"><b>1.</b> B.Arch/Civil → GATE Architecture & Planning · <b>2.</b> M.Plan/MUP at SPA/CEPT/IIT · <b>3.</b> Smart Cities, UDAI, World Bank, State Town Planning · <b>Income:</b> ₹5–20 LPA; abroad ₹40–100 LPA</td><td class="colleges-cell">SPA Delhi (top), CEPT Ahmedabad, IIT Kharagpur/Bombay, BITS, CRDT Delhi</td><td class="ol-yes">✅ Coursera Urban Planning (Columbia, MIT); IGNOU MSc Urban Policy</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK, Canada, Australia, Singapore</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">29</td><td><div class="career-name">Interior Designer</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Des Interior Design (4 yrs)</td><td class="roadmap-cell"><b>1.</b> NID/NIFT/CEPT → B.Des Interior Design · <b>2.</b> Portfolio → Intern at design studios · <b>3.</b> Design firms or independent practice · <b>4.</b> M.Des – Luxury/Commercial · <b>Income:</b> ₹4–20 LPA; very high potential independently</td><td class="colleges-cell">NID Ahmedabad, NIFT Delhi, JJ School Mumbai, Sushant School, Pearl Academy</td><td class="ol-part">⚠️ AutoCAD, SketchUp, 3D Max, Revit certs – Udemy, Coursera</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UAE, UK, USA – portfolio-based hiring</small></td><td class="risk-mod">Moderate</td></tr>
+
+<tr><td class="num-col">30</td><td><div class="career-name">Industrial Designer</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Des Industrial Design (4 yrs)</td><td class="roadmap-cell"><b>1.</b> NID entrance/UCEED → B.Des Industrial/Product Design · <b>2.</b> Consumer products, auto design, furniture, packaging · <b>3.</b> Tata Elxsi, Whirlpool, IDEO, Titan, Samsung · <b>4.</b> M.Des NID or abroad (RCA etc.) · <b>Income:</b> ₹5–25 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">NID Ahmedabad/Bangalore, IIT Bombay IDC (top India), IIT Delhi/Guwahati, Pearl</td><td class="ol-part">⚠️ SolidWorks, Fusion 360 certs online; Coursera/edX basics</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Germany (auto), USA, South Korea (Samsung/LG)</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">31</td><td><div class="career-name">Landscape Architect</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Arch or BSc Horticulture + MLA</td><td class="roadmap-cell"><b>1.</b> B.Arch/BSc Horticulture/BTech Civil → MLA (2 yrs) · <b>2.</b> Urban development, CPWD, resort designers · <b>3.</b> IALI membership · <b>4.</b> MLA abroad – Harvard GSD, UCL, RMIT · <b>Income:</b> ₹5–20 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">SPA Delhi (MLA), CEPT Ahmedabad, IIT Kharagpur, UAS Bangalore</td><td class="ol-part">⚠️ AutoCAD/Lumion/GIS online; Coursera Landscape Design (Wageningen)</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">ASLA USA / AILA Aus / LI UK – smart city boom</small></td><td class="risk-low">Low</td></tr>
+
+<!-- FINANCE -->
+<tr><td class="num-col">32</td><td><div class="career-name">Chartered Accountant (CA)</div></td><td><span class="badge b-finance">Finance</span></td><td>Any 10+2 → ICAI CA</td><td class="roadmap-cell"><b>1.</b> ICAI Foundation (4 months) · <b>2.</b> CA Intermediate (2 exams) · <b>3.</b> 3-yr Articleship – Big4/CA firms · <b>4.</b> CA Final → ICAI membership · <b>Income:</b> ₹6–20 LPA fresher Big4 → ₹50 LPA+ partner/CFO</td><td class="colleges-cell">ICAI (self-study official); Articleship: Deloitte, PwC, EY, KPMG, Grant Thornton</td><td class="ol-yes">✅ ICAI self-paced material; ACCA (global) fully online-friendly</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">ACCA 150+ countries / CPA Australia / ICAEW UK</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">33</td><td><div class="career-name">Chartered Financial Analyst (CFA)</div></td><td><span class="badge b-finance">Finance</span></td><td>Any bachelor's degree</td><td class="roadmap-cell"><b>1.</b> CFA Level 1 exam · <b>2.</b> Level 2 → Level 3 (avg 4 yrs total) · <b>3.</b> 4000 hrs work experience → CFA Charterholder · <b>4.</b> Investment banking, asset management, hedge funds · <b>Income:</b> ₹10–40 LPA India; ₹70–200 LPA globally</td><td class="colleges-cell">Self-study: Kaplan Schweser, AnalystPrep, Salt Solutions; Pearson VUE exam centers</td><td class="ol-yes">✅ Fully self-paced; exam at global Pearson VUE centers</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Gold standard in 160+ countries</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">34</td><td><div class="career-name">Actuary</div></td><td><span class="badge b-finance">Finance</span></td><td>BSc Maths/Stats + IAI exams</td><td class="roadmap-cell"><b>1.</b> BSc Maths/Statistics/Actuarial Science · <b>2.</b> IAI (India) or IFOA (UK) – 15 papers · <b>3.</b> LIC, HDFC Life, GIC Re as student actuary · <b>4.</b> Fellow Actuary → Chief Actuary · <b>Income:</b> ₹8–25 LPA → ₹1 Cr+ at Chief Actuary</td><td class="colleges-cell">DU (St. Stephens, LSR), Mumbai Univ, IIT Bombay Stats, IISc; degree < exam importance</td><td class="ol-yes">✅ IFOA self-study; ActEd materials; Sripriya Academy coaching</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">IFOA UK / SOA/CAS USA – UK, Singapore, USA</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">35</td><td><div class="career-name">Investment Banker</div></td><td><span class="badge b-finance">Finance</span></td><td>Any degree → MBA Finance</td><td class="roadmap-cell"><b>1.</b> CAT/GMAT → MBA Finance IIM/ISB/XLRI · <b>2.</b> IB internship → Full-time · <b>3.</b> Analyst → Associate → VP → MD · <b>Alt:</b> CA + CFA → boutique IB firms · <b>Income:</b> ₹15–50 LPA India; ₹100–500 LPA+ abroad</td><td class="colleges-cell">IIM A/B/C/L/I/K, ISB Hyderabad, XLRI Jamshedpur, FMS Delhi</td><td class="ol-part">⚠️ Wall Street Prep, BIWS online for skills; not for degree</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">London, NYC, Singapore, Dubai IB hubs</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">36</td><td><div class="career-name">Financial Planner / Wealth Manager</div></td><td><span class="badge b-finance">Finance</span></td><td>Any degree + CFP cert</td><td class="roadmap-cell"><b>1.</b> Any bachelor's → FPSB India CFP (6 modules) · <b>2.</b> SEBI RIA registration for advisory · <b>3.</b> IIFL, Kotak, HDFC Wealth or independent practice · <b>Income:</b> ₹5–40 LPA; very high potential independently</td><td class="colleges-cell">FPSB India self-study; Sydenham Mumbai, SRCC Delhi for commerce base</td><td class="ol-yes">✅ CFP materials fully online; FPSB India online prep</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">CFP mark: 27+ countries – USA, UK, Canada, Singapore, Aus</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">37</td><td><div class="career-name">ACCA (Global Accounting Qualification)</div></td><td><span class="badge b-finance">Finance</span></td><td>Any 10+2 → ACCA exams</td><td class="roadmap-cell"><b>1.</b> Applied Knowledge (3 papers) · <b>2.</b> Applied Skills (6 papers) → Strategic Professional (2) · <b>3.</b> 3 yrs practical experience → ACCA designation · <b>Why ACCA:</b> 180+ countries; lower difficulty than CA; fully portable · <b>Income:</b> ₹6–20 LPA India; ₹40–100 LPA abroad</td><td class="colleges-cell">ACCA self-study; Kaplan, BPP globally; top ACCA centers in India</td><td class="ol-yes">✅ FULLY online-friendly; 500+ exam centers globally</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">180+ countries – most portable finance qualification</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">38</td><td><div class="career-name">Tax Consultant / Tax Advisor</div></td><td><span class="badge b-finance">Finance</span></td><td>B.Com + CA or LLB</td><td class="roadmap-cell"><b>1.</b> B.Com → CA (or LLB for tax litigation) · <b>2.</b> Direct Tax (Income Tax) or Indirect Tax (GST, Customs) · <b>3.</b> Big4 tax practice or own consultancy · <b>4.</b> LL.M. Taxation for international tax · <b>Income:</b> ₹5–30 LPA; ₹50 LPA+ own practice</td><td class="colleges-cell">ICAI (CA route); NLU Delhi LL.M. Intl Tax; Sydenham, SRCC for B.Com</td><td class="ol-yes">✅ GST/Tax – Udemy, ICAI online; ADIT exam for intl tax</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">Indian CA + LL.M. helps in USA/UK tax roles</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">39</td><td><div class="career-name">Forensic Accountant / CFE</div></td><td><span class="badge b-finance">Finance</span></td><td>CA/B.Com + CFE cert</td><td class="roadmap-cell"><b>1.</b> CA (ICAI) or B.Com + MBA Finance · <b>2.</b> CFE (Certified Fraud Examiner) – 4 exams + 2 yrs experience · <b>3.</b> Deloitte Forensic, EY Fraud Investigation, SFIO, ED · <b>Income:</b> ₹8–35 LPA India; ₹60–150 LPA globally</td><td class="colleges-cell">ICAI (CA route); any commerce college; CFE via ACFE online platform</td><td class="ol-yes">✅ CFE prep fully online (ACFE); Coursera forensic accounting</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">CFE globally recognized; regulatory agencies worldwide</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">40</td><td><div class="career-name">Bank PO / Banking Officer</div></td><td><span class="badge b-finance">Finance</span></td><td>Any bachelor's (60%+)</td><td class="roadmap-cell"><b>1.</b> Any bachelor's 60%+ → IBPS PO / SBI PO / RBI Grade B · <b>2.</b> Prelims → Mains → Interview → Training · <b>3.</b> Officer → Manager → AGM → DGM · <b>Income:</b> ₹5–12 LPA (PO); ₹20–50 LPA (DGM/GM)</td><td class="colleges-cell">Any university; Coaching: Oliveboard, Adda247, Testbook, Career Power</td><td class="ol-yes">✅ Full exam prep online (coaching platforms)</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">India-specific; skills help in Gulf/Singapore private banks</small></td><td class="risk-low">Low</td></tr>
+
+<!-- LAW -->
+<tr><td class="num-col">41</td><td><div class="career-name">Corporate Lawyer</div></td><td><span class="badge b-law">Law</span></td><td>BA LLB (5 yrs) or LLB (3 yrs)</td><td class="roadmap-cell"><b>1.</b> CLAT/AILET → 5-yr NLU LLB OR graduation + 3-yr LLB · <b>2.</b> BCI enrollment → Corporate law firm internship · <b>3.</b> Junior → Senior Associate → Partner: AZB, Trilegal, Shardul, Cyril, Khaitan · <b>4.</b> LL.M. Harvard/Oxford/NYU · <b>Income:</b> ₹8–30 LPA India; ₹100–300 LPA top global firms</td><td class="colleges-cell">NLSIU Bangalore (#1), NLIU Bhopal, NALSAR Hyd, NLU Jodhpur, Symbiosis Pune, ILS Pune</td><td class="ol-part">⚠️ LL.M. partial – Leiden, Queen Mary; Bar prep: Enhelion, Lawsikho</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">NY Bar USA / SQE UK / QFL Singapore/Dubai</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">42</td><td><div class="career-name">Intellectual Property (IP) Lawyer</div></td><td><span class="badge b-law">Law</span></td><td>LLB / Engineering + LLB</td><td class="roadmap-cell"><b>1.</b> BTech (technical background = BIG advantage) + 3-yr LLB · <b>2.</b> Patent Agent exam (CGPDTM) → Patent Attorney · <b>3.</b> Remfry & Sagar, LexOrbis, Anand & Anand · <b>Income:</b> ₹8–30 LPA; abroad ₹60–150 LPA USA/UK/Germany</td><td class="colleges-cell">NLU Delhi/NLSIU (IP law), NLU Jodhpur; WIPO online courses</td><td class="ol-yes">✅ WIPO IP courses free online; patent agent exam self-paced</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">US Patent Bar (USPTO) / EPO exams Europe</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">43</td><td><div class="career-name">Judge (Judicial Services)</div></td><td><span class="badge b-law">Law</span></td><td>LLB + Judicial Services Exam</td><td class="roadmap-cell"><b>1.</b> LLB → BCI enrollment · <b>2.</b> 3 yrs advocacy → State Judicial Services exam · <b>3.</b> Civil Judge Jr → Civil Judge → District Judge → HC elevation · <b>Income:</b> ₹5–18 LPA civil judge; ₹30–50 LPA district judge + allowances</td><td class="colleges-cell">NLUs (top 5); any BCI-recognized university; Coaching: Juris Academy, RJS, DJS</td><td class="ol-part">⚠️ Exam prep partial – YouTube, PW, Unacademy Legal</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">LL.M. abroad helps in international courts/arbitration</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">44</td><td><div class="career-name">International Arbitrator / ADR Consultant</div></td><td><span class="badge b-law">Law</span></td><td>LLB + LL.M. preferred</td><td class="roadmap-cell"><b>1.</b> LLB (5-yr NLU) → LL.M. International Commercial Arbitration · <b>2.</b> SIAC, ICC, LCIA as junior counsel · <b>3.</b> Listed arbitrator with major institutions · <b>Income:</b> ₹20–80 LPA India; ₹100–500 LPA+ international</td><td class="colleges-cell">NLU Delhi, NALSAR, NLSIU; LL.M.: Queen Mary London, NUS Singapore, Harvard</td><td class="ol-yes">✅ CIArb courses online; ICC/SIAC online webinars</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">London, Singapore, Geneva, Hong Kong hubs</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">45</td><td><div class="career-name">Mediator / ADR Professional</div></td><td><span class="badge b-law">Law</span></td><td>LLB + Mediation cert</td><td class="roadmap-cell"><b>1.</b> LLB / MBA or any professional degree · <b>2.</b> 40-hr Mediation training (IMC India / IIAM) · <b>3.</b> Court-annexed or Commercial Mediator · <b>4.</b> IMI, CEDR UK, Singapore Mediation Centre for international · <b>Income:</b> ₹20–200 LPA+ per case (senior commercial)</td><td class="colleges-cell">NLUs (law base); IIAM Mumbai, IMC Delhi; CEDR London; SIMC Singapore</td><td class="ol-yes">✅ IMI certification online; CEDR online courses</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Singapore Convention 2019 boosted global demand</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<!-- MANAGEMENT -->
+<tr><td class="num-col">46</td><td><div class="career-name">Management Consultant</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any degree → MBA (top school)</td><td class="roadmap-cell"><b>1.</b> CAT/GMAT → MBA IIM A/B/C/L/I, ISB, XLRI · <b>2.</b> MBB (McKinsey, BCG, Bain) or Big4 consulting · <b>Alt:</b> Analyst from top college directly · <b>Income:</b> ₹20–50 LPA India; ₹100–300 LPA abroad</td><td class="colleges-cell">IIM A/B/C (top MBA), ISB Hyderabad, XLRI, FMS Delhi, MDI Gurgaon</td><td class="ol-part">⚠️ Online MBA – IIM Calcutta/Indore exec; INSEAD online; top firms prefer campus</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">MBB operate worldwide; global recruiting</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">47</td><td><div class="career-name">HR Manager (Human Resources)</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any degree → MBA HR</td><td class="roadmap-cell"><b>1.</b> CAT/XAT → MBA HR · <b>2.</b> Talent Acquisition or L&D specialization internship · <b>3.</b> HR Executive → HR Manager → CHRO · <b>Certs:</b> SHRM-CP, PHR, XLRI HR cert · <b>Income:</b> ₹5–20 LPA; abroad ₹30–80 LPA</td><td class="colleges-cell">XLRI Jamshedpur (best India HR), TISS Mumbai, Symbiosis HRM, IIM L/I/K, MDI</td><td class="ol-yes">✅ SHRM cert fully online; MBA HR – IGNOU, Amity, Manipal online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">SHRM/CIPD helps abroad; every global org needs HR</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">48</td><td><div class="career-name">Supply Chain / Logistics Manager</div></td><td><span class="badge b-mgmt">Management</span></td><td>Engineering/Commerce + MBA Ops</td><td class="roadmap-cell"><b>1.</b> BTech/B.Com → MBA Operations · <b>2.</b> APICS CPIM/CSCP certification (gold standard) · <b>3.</b> Amazon, Flipkart, Maersk, DHL, P&G supply chain · <b>4.</b> Manager → Director → VP Supply Chain · <b>Income:</b> ₹8–30 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">IIM (Ops), NITIE Mumbai (SCM – top), IIT Manufacturing Mgmt, SP Jain</td><td class="ol-yes">✅ APICS CPIM/CSCP fully online; MBA Ops – BITS WI, IGNOU</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Critical post-COVID; Europe, USA, Singapore</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">49</td><td><div class="career-name">Project Manager (PMP Certified)</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any bachelor's + 3 yrs exp + PMP</td><td class="roadmap-cell"><b>1.</b> Any bachelor's (Engineering preferred) · <b>2.</b> 3 yrs project experience · <b>3.</b> PMP certification (PMI USA) – 35 hrs training + exam · <b>4.</b> Construction, pharma, energy, defense · <b>Income:</b> ₹10–30 LPA; abroad ₹60–120 LPA</td><td class="colleges-cell">Any engineering college; PMP training: PM PrepCast, Simplilearn, PMI chapters</td><td class="ol-yes">✅ PMP exam fully online (Pearson VUE); Prince2 fully online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">PMP in 180+ countries – extremely portable globally</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">50</td><td><div class="career-name">Marketing Manager / Brand Manager</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any degree → MBA Marketing</td><td class="roadmap-cell"><b>1.</b> CAT/XAT → MBA Marketing · <b>2.</b> FMCG internship → Brand management · <b>3.</b> HUL, P&G, Nestle, ITC, Mondelez (top FMCG recruiters) · <b>4.</b> Brand Mgr → Marketing Director → CMO · <b>Income:</b> ₹10–30 LPA; abroad ₹50–150 LPA</td><td class="colleges-cell">IIM A/B/C (gold standard marketing), IIM L/I/K, XLRI, MDI, SP Jain</td><td class="ol-yes">✅ Google Digital Garage, HubSpot; MBA Mktg – Amity/IGNOU/Manipal online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Marketing is global – UK, USA, Singapore, UAE</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">51</td><td><div class="career-name">CIPS Procurement Professional</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any degree + CIPS Diploma</td><td class="roadmap-cell"><b>1.</b> Any bachelor's · <b>2.</b> CIPS Level 4 → Level 5 → Level 6 → MCIPS · <b>3.</b> Govt procurement (GeM, Defence), MNCs (P&G, Shell) · <b>Income:</b> ₹6–25 LPA India; ₹50–120 LPA UK, UAE, Australia</td><td class="colleges-cell">CIPS self-study (UK chartered body); any commerce/engineering college for base</td><td class="ol-yes">✅ CIPS fully online distance learning; global exam centers</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">MCIPS in 150+ countries – UK, Middle East, Aus, Canada</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">52</td><td><div class="career-name">Corporate Trainer / L&D Manager</div></td><td><span class="badge b-mgmt">Management</span></td><td>Any graduation + CPTD cert</td><td class="roadmap-cell"><b>1.</b> Any bachelor's + 2–3 yrs work experience · <b>2.</b> ATD CPTD (Certified Professional in Talent Development) or SHRM · <b>3.</b> Corporate Trainer → L&D Specialist → Manager → CLO · <b>Income:</b> ₹5–25 LPA; abroad ₹40–100 LPA</td><td class="colleges-cell">XLRI (HR), TISS (HRD); CPTD via ATD USA online; any good college for base</td><td class="ol-yes">✅ ATD CPTD fully online; MBA HR IGNOU/Amity; Coursera L&D</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">L&D is global function in every MNC worldwide</small></td><td class="risk-low">Low</td></tr>
+
+<!-- GOVERNMENT -->
+<tr><td class="num-col">53</td><td><div class="career-name">IAS / IPS / IFS (UPSC Civil Services)</div></td><td><span class="badge b-govt">Government</span></td><td>Any bachelor's degree</td><td class="roadmap-cell"><b>1.</b> Any bachelor's, 21–32 yrs age · <b>2.</b> UPSC Prelims (GS Paper I + CSAT) · <b>3.</b> UPSC Mains (9 papers: Essay, GS I–IV, Optional) · <b>4.</b> Personality Test → Final rank → Cadre allotment · <b>Prep time:</b> 1–3 yrs; 0.1% selection rate · <b>Income:</b> ₹6–18 LPA + perks; immense power & prestige</td><td class="colleges-cell">Any degree; Coaching: Vajiram & Ravi, Drishti IAS, Vision IAS, Chanakya IAS</td><td class="ol-yes">✅ Fully self-prepable; NCERT + Drishti/Vision online, YouTube (StudyIQ, InsightsIAS)</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">IFS = diplomat postings abroad; IAS/IPS India-only</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">54</td><td><div class="career-name">Defense Officer (Army / Navy / Air Force)</div></td><td><span class="badge b-govt">Government</span></td><td>10+2 (NDA) or Any graduation (CDS/AFCAT)</td><td class="roadmap-cell"><b>NDA Route:</b> 10+2 → NDA → 3-yr training · <b>CDS Route:</b> Graduation → SSB → IMA/OTA/AFA/INA · <b>AFCAT Route:</b> Engineering → Air Force technical/flying · <b>Growth:</b> Lt → Captain → Major → Colonel → General · <b>Income:</b> ₹6–30 LPA + allowances; excellent pension</td><td class="colleges-cell">NDA Khadakwasla, IMA Dehradun, OTA Chennai, INA Ezhimala, AFA Hyderabad (post-selection)</td><td class="ol-part">⚠️ Exam prep online; training is fully residential/physical</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">UN Peacekeeping; IAF pilots fly globally; exchange programs</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">55</td><td><div class="career-name">SSC CGL Officer</div><div class="career-sub">Income Tax · Customs · CBI · Railways · MEA</div></td><td><span class="badge b-govt">Government</span></td><td>Any bachelor's degree</td><td class="roadmap-cell"><b>1.</b> Any bachelor's 21–30 yrs age · <b>2.</b> SSC CGL Tier 1 (MCQ) → Tier 2 → Tier 3 (Descriptive) → Tier 4 · <b>3.</b> Post allotment: Income Tax Inspector, Excise Inspector, Auditor · <b>Income:</b> ₹4–12 LPA + allowances; excellent job security</td><td class="colleges-cell">Any university; Coaching: Adda247, Unacademy, BSC SSC, KD Campus Delhi, Paramount</td><td class="ol-yes">✅ Fully online prep; YouTube + coaching platforms extremely effective</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">MEA posts abroad as staff; otherwise India-based</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">56</td><td><div class="career-name">RBI Grade B Officer</div></td><td><span class="badge b-govt">Government</span></td><td>60% graduation (any stream)</td><td class="roadmap-cell"><b>1.</b> 60% bachelor's + RBI Grade B notification · <b>2.</b> Phase 1: Prelims (Quant, English, Reasoning, F&M) · <b>3.</b> Phase 2: ESI, FM, English Descriptive + Interview · <b>4.</b> Training RBSC Pune → Posted as Grade B Officer · <b>Income:</b> ₹12–20 LPA + accommodation; India's most prestigious banking role</td><td class="colleges-cell">Any university; Coaching: Ixambee, Oliveboard, Ramanasri Institute, IES Academy</td><td class="ol-yes">✅ Excellent online coaching; Ixambee, TestBook, Oliveboard full mock suites</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">Some international postings; mainly India-based</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">57</td><td><div class="career-name">Railway Officer (RRB Group A/B)</div></td><td><span class="badge b-govt">Government</span></td><td>Engineering degree for technical posts</td><td class="roadmap-cell"><b>Group A (Class 1):</b> UPSC ESE → Indian Railway Service · <b>Group B (direct):</b> GATE score → RRB CEN → ADE · <b>Group C:</b> RRB NTPC/Group D → technical roles · <b>Income:</b> ₹5–25 LPA (cadre-dependent); Group A: ₹15–35 LPA</td><td class="colleges-cell">IITs/NITs for Engineering Services; any engineering college for GATE/RRB; Made Easy, IES Master</td><td class="ol-yes">✅ GATE + ESE prep fully online; Made Easy, GATE Academy, Unacademy Engineering</td><td><span class="abroad-cond">Limited</span><br><small style="color:var(--muted)">Indian Railways; advisory roles abroad possible with experience</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<!-- EDUCATION -->
+<tr><td class="num-col">58</td><td><div class="career-name">School Teacher (TGT / PGT)</div></td><td><span class="badge b-edu">Education</span></td><td>Graduation + B.Ed (2 yrs)</td><td class="roadmap-cell"><b>1.</b> BA/BSc/BCom + B.Ed (2 yrs) – NCTE recognized · <b>2.</b> CTET (Central) or STET (State) exam · <b>3.</b> DSE/DSSSB/KVS/NVS for govt schools · <b>Private/Intl schools:</b> Direct hire; IB/Cambridge pay ₹8–25 LPA · <b>Income:</b> ₹4–15 LPA govt; ₹6–25 LPA international</td><td class="colleges-cell">Regional Institutes of Education (NCERT-run: Mysore, Bhubaneswar, Ajmer), GGSIPU, Amity, Amrita</td><td class="ol-yes">✅ B.Ed via IGNOU distance; CTET prep online; Cambridge/IB training online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">International schools – Middle East, SE Asia, UK; QTS UK</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">59</td><td><div class="career-name">College / University Professor</div></td><td><span class="badge b-edu">Education</span></td><td>PG + NET/SET + PhD</td><td class="roadmap-cell"><b>1.</b> Master's (MA/MSc/MTech/MBA) in subject · <b>2.</b> UGC-NET (Asst Prof eligibility) or GATE for tech subjects · <b>3.</b> PhD (3–5 yrs) at IIT/IIM/IISc · <b>4.</b> Asst Prof → Associate Prof → Prof → HoD/Dean · <b>Income:</b> ₹7–25 LPA (7th Pay Commission + research grants)</td><td class="colleges-cell">IITs, IIMs, IISc, NLUs, TISS, JNU, BHU, DU (for research/PhD)</td><td class="ol-yes">✅ PhD part-time: BITS Pilani off-campus, Manipal, Amity; NET prep online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">IIT/IISc PhD → global academia; postdoc → faculty USA/UK/EU/Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">60</td><td><div class="career-name">Educational Psychologist / School Counselor</div></td><td><span class="badge b-edu">Education</span></td><td>BA/BSc Psychology + MA Edu Psych</td><td class="roadmap-cell"><b>1.</b> BA/BSc Psychology or B.Ed · <b>2.</b> MA/MSc Educational Psychology or M.Ed Counseling · <b>3.</b> RCI registration for special education · <b>4.</b> International/govt schools, NGOs, child dev centers · <b>Income:</b> ₹4–15 LPA; abroad ₹30–60 LPA</td><td class="colleges-cell">NIMHANS Bangalore, TISS Mumbai, Delhi University, Christ University, Amity</td><td class="ol-yes">✅ M.Ed Counseling – IGNOU; CACREP international counseling certs online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK, Canada, UAE, Singapore – licensure (NCMHCE USA)</small></td><td class="risk-low">Low</td></tr>
+
+<!-- PSYCHOLOGY -->
+<tr><td class="num-col">61</td><td><div class="career-name">Clinical Psychologist</div></td><td><span class="badge b-psych">Psychology</span></td><td>BA/BSc → MA/MSc → MPhil → RCI</td><td class="roadmap-cell"><b>1.</b> BA/BSc Psychology → MA/MSc Psychology · <b>2.</b> MPhil Clinical Psychology (2 yrs – very few seats) at NIMHANS/CIP/LGB · <b>3.</b> RCI A-level registration as Clinical Psychologist · <b>4.</b> Private practice, hospital, mental health clinics · <b>Income:</b> ₹5–30 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">NIMHANS Bangalore (top), CIP Ranchi, LGB Regional Tezpur, Amrita, Manipal, AIIMS Psych</td><td class="ol-no">❌ Clinical placement mandatory; theory partial online</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">DClinPsy UK / EPPP USA – different licensing per country</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">62</td><td><div class="career-name">Psychiatrist</div></td><td><span class="badge b-psych">Psychology</span></td><td>MBBS + MD Psychiatry</td><td class="roadmap-cell"><b>1.</b> MBBS → NEET-PG → MD Psychiatry (3 yrs) · <b>2.</b> NMC registration → Hospital, own clinic, or academia · <b>3.</b> Fellowship: Child Psychiatry, Forensic, Addiction Medicine · <b>Income:</b> ₹20–100 LPA India; ₹100–300 LPA UK/USA/Aus · <b>Note:</b> Mental health = fastest growing specialty globally</td><td class="colleges-cell">NIMHANS Bangalore (India's best), AIIMS Psych, CIP Ranchi, JIPMER, PGI Chandigarh</td><td class="ol-no">❌ Medical training mandatory</td><td><span class="abroad-cond">With Licensing</span><br><small style="color:var(--muted)">Extreme demand UK/Aus/Canada; MRCPsych UK key exam</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">63</td><td><div class="career-name">Social Worker / Community Development Officer</div></td><td><span class="badge b-psych">Psychology</span></td><td>BSW or BA + MSW</td><td class="roadmap-cell"><b>1.</b> BSW or BA Sociology/Psychology → MSW (2 yrs) · <b>2.</b> Specialization: Medical SW, Child Welfare, Disability, Policy · <b>3.</b> NGOs, UN agencies, ICDS, CHILDLINE, WCD Dept · <b>4.</b> PhD → academia / NGO senior leadership · <b>Income:</b> ₹3–15 LPA; abroad ₹30–70 LPA UN</td><td class="colleges-cell">TISS Mumbai (top MSW), Delhi School of Social Work, Madras School SW, Jamia, Rajagiri Kerala</td><td class="ol-yes">✅ MSW via IGNOU (popular); BA Sociology/Psychology online at IGNOU/Amity</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK (SWE), Australia (AASW), USA (LCSW) – high demand</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<!-- MEDIA -->
+<tr><td class="num-col">64</td><td><div class="career-name">Journalist / News Editor</div></td><td><span class="badge b-media">Media</span></td><td>BA Journalism / Mass Comm (3 yrs)</td><td class="roadmap-cell"><b>1.</b> BA Journalism & Mass Communication / BA English · <b>2.</b> Internship → Beat journalist specialization · <b>3.</b> Political, Business, Science, Foreign correspondence · <b>4.</b> PG Diploma Journalism – ACJ Chennai, IIMC Delhi · <b>Income:</b> ₹3–25 LPA; top anchors/editors ₹50–200 LPA</td><td class="colleges-cell">IIMC Delhi (top), ACJ Chennai, Symbiosis Pune, Jamia MCRC, Xavier Institute Mumbai</td><td class="ol-part">⚠️ Some PG Diploma programs online; Columbia Journalism School online certs</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Reuters, AP, Bloomberg – English proficiency = key</small></td><td class="risk-mod">Moderate</td></tr>
+
+<tr><td class="num-col">65</td><td><div class="career-name">Film Director / Filmmaker</div></td><td><span class="badge b-media">Media</span></td><td>Diploma/Degree Film Direction (2–4 yrs)</td><td class="roadmap-cell"><b>1.</b> FTII/SRFTI entrance → Direction/Cinematography · <b>2.</b> Work as AD on film sets → Short films portfolio · <b>3.</b> Short films → Web series → OTT → Theatrical · <b>Income:</b> Highly variable ₹5 LPA–∞; OTT creating new opportunities</td><td class="colleges-cell">FTII Pune (top govt), SRFTI Kolkata, Whistling Woods International, LV Prasad Institute</td><td class="ol-part">⚠️ MasterClass, Coursera filmmaking – but hands-on experience is critical</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">NFTS UK / USC/NYU Tisch USA / Sundance global</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">66</td><td><div class="career-name">PR & Corporate Communications</div></td><td><span class="badge b-media">Media</span></td><td>BA Mass Comm / MBA Marketing</td><td class="roadmap-cell"><b>1.</b> BA Mass Comm or English → PR internship · <b>2.</b> Edelman, Weber Shandwick, Adfactors, MSL · <b>3.</b> MBA Marketing / PG in PR for senior roles · <b>IABC/PRCI</b> membership adds credibility · <b>Income:</b> ₹4–25 LPA; abroad ₹40–100 LPA</td><td class="colleges-cell">Symbiosis Mass Comm, IIMC, Xavier Institute, Jamia; IIMs for senior corporate comms</td><td class="ol-yes">✅ PRSA, HubSpot PR, Coursera Northwestern; MBA Mktg via Amity online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Global PR firms hire across offices; English fluency = advantage</small></td><td class="risk-low">Low</td></tr>
+
+<!-- SUSTAINABILITY -->
+<tr><td class="num-col">67</td><td><div class="career-name">Environmental Scientist / Ecologist</div></td><td><span class="badge b-green">Sustainability</span></td><td>BSc Environmental Science + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Environmental Science/Ecology/Zoology/Botany · <b>2.</b> MSc Environmental Science → NET/JRF · <b>3.</b> CPCB, MoEFCC, TERI, WRI, WWF, IUCN, World Bank · <b>4.</b> PhD or Policy MSc abroad for UN/IPCC work · <b>Income:</b> ₹4–20 LPA; abroad ₹50–120 LPA (UN/NGOs)</td><td class="colleges-cell">IIT Env Eng, TERI SAS Delhi, Wildlife Institute Dehradun, JNU, Pondicherry Univ, Christ</td><td class="ol-yes">✅ MSc Env Mgmt – Yale partial, Edinburgh, IGNOU; TERI online programs</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">EU taxonomy, UNEP, World Bank, WWF – demand surging</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">68</td><td><div class="career-name">Renewable Energy Engineer (Solar / Wind)</div></td><td><span class="badge b-green">Sustainability</span></td><td>BE Electrical/Mechanical + specialization</td><td class="roadmap-cell"><b>1.</b> BTech Electrical or Mechanical · <b>2.</b> MTech Renewable Energy / PG Diploma Solar (MNRE) · <b>3.</b> MNRE, SECI, IREDA, Adani Green, Greenko, Tata Power Solar · <b>Cert:</b> NABCEP (Solar) – valued internationally · <b>Income:</b> ₹5–25 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">IIT Delhi (SESI), IIT Bombay (Energy Science), TERI SAS, MNIT Jaipur, NIT Trichy, Amrita</td><td class="ol-yes">✅ NABCEP online prep; Coursera Duke/UNSW Solar Energy; IIT online renewable courses</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Germany, Denmark, USA, Australia, Middle East – massive demand</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">69</td><td><div class="career-name">ESG Consultant</div><div class="career-sub">Environmental · Social · Governance</div></td><td><span class="badge b-green">Sustainability</span></td><td>MBA/Engineering + ESG cert</td><td class="roadmap-cell"><b>1.</b> MBA Finance/Strategy or Engineering + work experience · <b>2.</b> GRI, SASB, TCFD, CFA ESG Investing Certificate · <b>3.</b> Deloitte/EY Sustainability, KPMG Climate Change, Corporate ESG teams · <b>4.</b> ESG Mgr → Head Sustainability → CSO · <b>Income:</b> ₹10–40 LPA; abroad ₹60–150 LPA</td><td class="colleges-cell">IIM (MBA Finance/Strategy), TERI SAS, SP Jain; GRI/SASB self-study</td><td class="ol-yes">✅ CFA ESG Cert fully online; GRI Learning online; Coursera Sustainability (Michigan, Copenhagen)</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">EU SFDR/CSRD creating massive demand; BlackRock, MSCI hiring globally</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">70</td><td><div class="career-name">Climate Policy Analyst / Sustainability Researcher</div></td><td><span class="badge b-green">Sustainability</span></td><td>MA Env Policy / MSc Climate Change</td><td class="roadmap-cell"><b>1.</b> BSc Environmental / BA Economics or IR · <b>2.</b> MSc Climate Change Policy abroad or MA at JNU/TERI SAS · <b>3.</b> NITI Aayog, MoEFCC, TERI, WRI, IIED, UNDP · <b>4.</b> Policy Analyst → Senior Fellow → Director · <b>Income:</b> ₹6–20 LPA; abroad ₹50–100 LPA (UN think tanks)</td><td class="colleges-cell">TERI SAS Delhi, JNU Env Studies, IIT Bombay Policy track, TISS; abroad: LSE, Utrecht, ANU</td><td class="ol-yes">✅ Coursera Climate Policy (Columbia); UNSSC SDGs training; TERI online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">COP, IPCC, UNFCCC – truly global career</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">71</td><td><div class="career-name">LEED / Green Building Consultant</div></td><td><span class="badge b-green">Sustainability</span></td><td>B.Arch / BE Civil + LEED AP cert</td><td class="roadmap-cell"><b>1.</b> B.Arch or BE Civil → architecture/construction work · <b>2.</b> IGBC AP (India) or LEED AP (USA) certification · <b>3.</b> Sustainable building projects, GRIHA-rated, Net-Zero · <b>4.</b> EY, Deloitte, CII-IGBC, TERI sustainability practice · <b>Income:</b> ₹6–25 LPA; abroad ₹50–120 LPA</td><td class="colleges-cell">SPA Delhi, CEPT Ahmedabad; LEED AP: USGBC online prep; IGBC: CII India online</td><td class="ol-yes">✅ LEED AP/IGBC AP fully online prep; Pearson VUE exam centers globally</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">LEED global standard; EU Zero-Energy Buildings directive, USA, Singapore, UAE</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<!-- AGRICULTURE -->
+<tr><td class="num-col">72</td><td><div class="career-name">Agricultural Scientist / Agronomist</div></td><td><span class="badge b-agri">Agriculture</span></td><td>BSc Agriculture (4 yrs) + MSc/PhD</td><td class="roadmap-cell"><b>1.</b> BSc Agriculture – ICAR-affiliated college · <b>2.</b> ICAR-AIEEA PG → MSc at IARI/TNAU/PUSA · <b>3.</b> PhD → ICAR, CGIAR, FAO, IRRI, ICRISAT · <b>Or:</b> ARS exam for scientist posts · <b>Income:</b> ₹5–25 LPA research; ₹50–100 LPA international orgs</td><td class="colleges-cell">IARI Delhi Pusa (top), TNAU Coimbatore, BHU Agri, PAU Ludhiana, Acharya NG Ranga AU</td><td class="ol-yes">✅ ICAR e-courses; FAO e-learning; some MSc Ag at IGNOU</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">FAO, CGIAR, IRRI, CIMMYT hire globally; Netherlands, Aus</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">73</td><td><div class="career-name">Food Technologist / Food Scientist</div></td><td><span class="badge b-agri">Agriculture</span></td><td>BSc / BTech Food Technology</td><td class="roadmap-cell"><b>1.</b> BTech Food Technology or BSc Food Science & Technology · <b>2.</b> MSc/MTech Food Technology (ICAR/GATE) · <b>3.</b> FSSAI, Nestlé, ITC Foods, Britannia, Parle, HUL; QA/QC roles · <b>4.</b> HACCP, ISO 22000 certs for senior roles · <b>Income:</b> ₹4–20 LPA; abroad ₹40–80 LPA</td><td class="colleges-cell">NIFTEM Sonipat/Thanjavur (top govt), ICT Mumbai, CFTRI Mysore, IARI, Amity Food Tech</td><td class="ol-yes">✅ HACCP/FSSC 22000 online; MSc Food Science at IGNOU; Coursera food tech</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">EU, USA, Australia, NZ food industries; IFT cert globally recognized</small></td><td class="risk-low">Low</td></tr>
+
+<!-- HOSPITALITY -->
+<tr><td class="num-col">74</td><td><div class="career-name">Hotel / Hospitality Manager</div></td><td><span class="badge b-hosp">Hospitality</span></td><td>BHM (3–4 yrs)</td><td class="roadmap-cell"><b>1.</b> NCHMCT JEE → BHM at IHM (3 yrs) or 4-yr BHM private · <b>2.</b> Industrial training at 5-star hotels (mandatory) · <b>3.</b> Taj, Oberoi, ITC, Marriott, Hyatt → Dept Head → GM · <b>4.</b> MBA Hospitality – Les Roches, EHL Switzerland · <b>Income:</b> ₹3–20 LPA India; ₹40–150 LPA 5-star abroad</td><td class="colleges-cell">IHM Mumbai/Delhi/Chennai/Hyd/Kolkata (NCHMCT – top), Oberoi School (most exclusive), WGSHA Manipal</td><td class="ol-part">⚠️ EHL/Cornell online theory; full degree requires physical campus</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Indians highly sought in Gulf, UK, Singapore, cruise lines</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">75</td><td><div class="career-name">Event Manager</div></td><td><span class="badge b-hosp">Hospitality</span></td><td>BHM / BBA Events / Mass Comm</td><td class="roadmap-cell"><b>1.</b> BHM or BBA Event Mgmt or BA Mass Comm · <b>2.</b> PG Diploma Events (optional) or direct internship · <b>3.</b> Wizcraft, Percept, DNA Entertainment or corporate events · <b>4.</b> CMP (Certified Meeting Professional) – Events Industry Council · <b>Income:</b> ₹3–20 LPA India; ₹40–100 LPA Dubai/Singapore</td><td class="colleges-cell">EMDI Mumbai/Delhi, National Inst of Event Mgmt, IHMs, Amity, NIEM</td><td class="ol-yes">✅ CMP prep online; virtual event management courses; Coursera/Udemy event planning</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Dubai, Singapore, UK, USA – MICE sector growing rapidly</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">76</td><td><div class="career-name">Chef / Culinary Arts Professional</div></td><td><span class="badge b-hosp">Hospitality</span></td><td>Diploma / BHM Culinary Arts</td><td class="roadmap-cell"><b>1.</b> BHM Culinary Arts or IHM Diploma · <b>2.</b> Kitchen apprenticeship at 5-star hotel · <b>3.</b> CDP → Sous Chef → Executive Chef → own restaurant · <b>4.</b> Le Cordon Bleu, CIA Hyde Park for international cuisine · <b>Income:</b> ₹3–25 LPA India; ₹50–200 LPA Executive Chef abroad</td><td class="colleges-cell">IHM Mumbai/Delhi/Chandigarh (NCHMCT), WGSHA Manipal, Oberoi Centre of Learning</td><td class="ol-part">⚠️ Le Cordon Bleu partial online; practical training essential</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Indian cuisine globally regarded; UK, USA, UAE, Canada</small></td><td class="risk-low">Low</td></tr>
+
+<!-- RESEARCH -->
+<tr><td class="num-col">77</td><td><div class="career-name">Research Scientist (Life Sciences / Biotech)</div></td><td><span class="badge b-research">Research</span></td><td>BSc → MSc → PhD Life Sciences</td><td class="roadmap-cell"><b>1.</b> BSc Biotechnology/Biochemistry/Microbiology/Chemistry · <b>2.</b> CSIR-NET/GATE/DBT-JRF → MSc + PhD at IIT/IISc/NCBS · <b>3.</b> Postdoc (1–3 yrs) India or abroad · <b>4.</b> CSIR labs, ICMR, Biocon, Serum Institute · <b>Income:</b> ₹6–25 LPA India; ₹50–150 LPA USA/Europe industry</td><td class="colleges-cell">IISc Bangalore (top), NCBS Bangalore, CCMB Hyderabad, IIT Bombay/Delhi/Madras Life Sci, TIFR</td><td class="ol-part">⚠️ Lab-based essential; theory via MIT OCW, NPTEL</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">IISc/CSIR grads highly valued globally; postdoc → USA/UK/EU</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">78</td><td><div class="career-name">Economist / Economic Analyst</div></td><td><span class="badge b-research">Research</span></td><td>BA/BSc Economics → MA/MSc/PhD</td><td class="roadmap-cell"><b>1.</b> BA/BSc Economics – DU, Presidency, Christ · <b>2.</b> MA Economics → UGC-NET or economics research internship · <b>3A. Govt:</b> RBI Grade B Econ, IES via UPSC · <b>3B. Research:</b> PhD at ISEC/NIPFP/ISI/IITs or abroad → World Bank/IMF · <b>Income:</b> ₹6–25 LPA Govt India; ₹80–200 LPA IMF/World Bank</td><td class="colleges-cell">DSE Delhi (top), JNU Econ, ISI Delhi/Kolkata, IIT Bombay Econ, IGIDR Mumbai, Presidency</td><td class="ol-yes">✅ MA Economics via IGNOU; Coursera Econ (Yale, Michigan); IES exam self-study</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">IMF, World Bank, ADB, OECD actively recruit Indians</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">79</td><td><div class="career-name">Statistician / Biostatistician</div></td><td><span class="badge b-research">Research</span></td><td>BSc/BTech Statistics + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Statistics/Maths or BTech Maths & Computing · <b>2.</b> MSc Statistics at ISI/IIT · <b>3.</b> Specialize: Biostatistics (pharma clinical trials), Actuarial, Econometrics · <b>4.</b> ICMR, RBI, Census, NSO, Pharma companies · <b>Income:</b> ₹6–25 LPA; abroad ₹70–150 LPA (biostatistics very high)</td><td class="colleges-cell">ISI Kolkata/Delhi (India's best statistics school), CMI Chennai, IIT Bombay/Delhi Math & Stats, DU Stats</td><td class="ol-yes">✅ MSc Stats partial IGNOU; Coursera Stats (Duke, Stanford track)</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA pharma: FDA submissions require certified biostatisticians</small></td><td class="risk-low">Low</td></tr>
+
+<tr><td class="num-col">80</td><td><div class="career-name">Nuclear Scientist / Nuclear Engineer</div></td><td><span class="badge b-research">Research</span></td><td>BE Physics/Engg + MSc/MTech Nuclear</td><td class="roadmap-cell"><b>1.</b> BTech (Mech/Chem/Electrical/Physics) or BSc Physics · <b>2.</b> BARC Training School (1-yr residential – ~200 seats) · <b>3.</b> Scientific Officer at BARC, NPCIL, IGCAR → PhD during service · <b>Or:</b> MTech Nuclear at IITs → IAEA · <b>Income:</b> ₹8–30 LPA India + govt perks; ₹80–200 LPA IAEA/abroad</td><td class="colleges-cell">BARC Training School Mumbai (mandatory path), IIT Bombay, IIT Kanpur, HBNI (BARC university)</td><td class="ol-part">⚠️ BARC is residential/classified; IAEA online courses; NPTEL Nuclear Eng</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">IAEA Vienna, CERN, NRC USA; security clearances apply</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">81</td><td><div class="career-name">Astronomer / Astrophysicist</div></td><td><span class="badge b-research">Research</span></td><td>BSc Physics → MSc → PhD Astronomy</td><td class="roadmap-cell"><b>1.</b> BSc Physics/Maths (IIT, DU, Presidency) + CGPA 8.5+ · <b>2.</b> IIT JAM/JEST/JGEEBILS → MSc/Integrated PhD Physics · <b>3.</b> PhD at TIFR, IIA Bangalore, ARIES Nainital, IUCAA Pune · <b>4.</b> Global postdoc → Faculty or international research inst · <b>Income:</b> ₹8–25 LPA India; ₹80–200 LPA (NASA, ESA, universities)</td><td class="colleges-cell">TIFR Mumbai (best), IUCAA Pune, IIA Bangalore, ARIES Nainital, IIT Bombay/Kharagpur, CMI Chennai</td><td class="ol-part">⚠️ Theory via MIT OCW, NPTEL; lab access and telescopes needed</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Astronomy is inherently global; Indians at NASA, ESA, MIT, Oxford</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr><td class="num-col">82</td><td><div class="career-name">Pharmaceutical Scientist / Drug Regulatory Affairs</div></td><td><span class="badge b-research">Research</span></td><td>B.Pharm + M.Pharm + RAC cert</td><td class="roadmap-cell"><b>1.</b> B.Pharm → M.Pharm (Regulatory Affairs/QA/Pharma Chemistry) · <b>2.</b> RAC (Regulatory Affairs Certification) – RAPS global cert · <b>3.</b> CDSCO, Sun, Cipla, Dr. Reddy's, DRL, CROs, USFDA liaison · <b>4.</b> Regulatory Specialist → Director Regulatory Affairs · <b>Income:</b> ₹6–30 LPA India; ₹60–150 LPA USA/EU</td><td class="colleges-cell">NIPERs (7 institutes – Mohali, Hyderabad, Kolkata etc. – top govt pharma), JSS Mysore, Manipal, BCP</td><td class="ol-yes">✅ RAC cert online (RAPS); EU QPPV training online; M.Pharm distance at some institutes</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">FDA, EMA, Health Canada – Indian pharma exports create massive RA need globally</small></td><td class="risk-vlow">Very Low</td></tr>
+
+    </tbody>
+  </table>
+  </div>
+</div><!-- end s1 -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 2 : Cost & Scope Analysis (20 careers)          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-emoji">💰</div>
+    <div class="section-info">
+      <h2>Career Cost & Scope Analysis</h2>
+      <p>A financial breakdown view of 20 key career paths — including estimated investment costs (Indian vs. online routes), scope notes, and future-proof indicators. Use this to compare what you spend vs. what you earn.</p>
+    </div>
+    <div class="section-badge">Source: Cost Research View</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Career Path</th>
+        <th>Description</th>
+        <th>Roadmap</th>
+        <th>Top Colleges (India & Abroad)</th>
+        <th>Online Options</th>
+        <th>Abroad?</th>
+        <th>Est. Cost</th>
+        <th>Notes / Future Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr><td class="num-col">1</td><td><div class="career-name">MBA (Finance / HR / Marketing / Operations)</div></td><td>Business management, leadership, corporate roles</td><td class="roadmap-cell"><span class="step-pill">Prepare CAT/MAT/XAT</span><span class="arrow-sep">→</span><span class="step-pill">MBA/PGDM 2 yrs</span><span class="arrow-sep">→</span><span class="step-pill">Campus Placement</span><span class="arrow-sep">→</span><span class="step-pill">Manager Roles</span></td><td class="colleges-cell">India: IIMs, XLRI, FMS, SPJIMR, ISB, IIT MBA. Abroad: Harvard, INSEAD, LBS</td><td class="online-cell">NMIMS Online MBA, Amity Online, Coursera MBA (Illinois)</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹2L–₹25L<br><small style="color:var(--muted)">(Online ₹1L–₹3L)</small></td><td>Very future-proof. Leadership cannot be replaced by AI. Highest salary ceiling.</td></tr>
+
+<tr><td class="num-col">2</td><td><div class="career-name">Chartered Accountant (CA)</div></td><td>Accounting, auditing, taxation, finance</td><td class="roadmap-cell"><span class="step-pill">Register ICAI</span><span class="arrow-sep">→</span><span class="step-pill">Foundation</span><span class="arrow-sep">→</span><span class="step-pill">Intermediate</span><span class="arrow-sep">→</span><span class="step-pill">3 yr Articleship</span><span class="arrow-sep">→</span><span class="step-pill">CA Final</span></td><td class="colleges-cell">India: ICAI (Official). Abroad equivalent: CPA USA, ACCA UK</td><td class="online-cell">ICAI online prep, Unacademy, Vedantu CA coaching</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹3L</td><td>Extremely future-proof. High demand globally. ACCA expands international scope significantly.</td></tr>
+
+<tr><td class="num-col">3</td><td><div class="career-name">CFA (Chartered Financial Analyst)</div></td><td>Investment banking, portfolio management</td><td class="roadmap-cell"><span class="step-pill">Register CFA Inst.</span><span class="arrow-sep">→</span><span class="step-pill">Level 1</span><span class="arrow-sep">→</span><span class="step-pill">Level 2</span><span class="arrow-sep">→</span><span class="step-pill">Level 3</span><span class="arrow-sep">→</span><span class="step-pill">Investment Roles</span></td><td class="colleges-cell">India: Self study. Abroad: CFA Institute (USA) – recognized in 160+ countries</td><td class="online-cell">Kaplan Schweser, Coursera Finance courses, AnalystPrep</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹2L–₹4L</td><td>Elite finance career. Highly respected worldwide. Gold standard for investment professionals.</td></tr>
+
+<tr><td class="num-col">4</td><td><div class="career-name">Law (LLB → Lawyer)</div></td><td>Legal advisor, advocate, corporate lawyer</td><td class="roadmap-cell"><span class="step-pill">LLB 3 yrs</span><span class="arrow-sep">→</span><span class="step-pill">Bar Council License</span><span class="arrow-sep">→</span><span class="step-pill">Practice / Corporate Law</span><span class="arrow-sep">→</span><span class="step-pill">LLM optional</span></td><td class="colleges-cell">India: NLSIU, NLU Delhi, Symbiosis. Abroad: Harvard, Oxford, NUS Singapore</td><td class="online-cell">No full online LLB (India restriction); LLM partial online available</td><td><span class="abroad-cond">Yes (extra exams)</span></td><td class="cost-cell">₹1L–₹10L</td><td>AI cannot replace lawyers fully. Complex moral judgment required. Very future-proof at senior levels.</td></tr>
+
+<tr><td class="num-col">5</td><td><div class="career-name">Government Jobs (UPSC / SSC / Banking)</div></td><td>Civil servant, officer, public administration</td><td class="roadmap-cell"><span class="step-pill">Prepare for UPSC/SSC/Bank exams</span><span class="arrow-sep">→</span><span class="step-pill">Clear Exam</span><span class="arrow-sep">→</span><span class="step-pill">Interview</span><span class="arrow-sep">→</span><span class="step-pill">Govt Job</span></td><td class="colleges-cell">India: Any degree college + coaching institutes (Vajiram, Drishti, Oliveboard)</td><td class="online-cell">Unacademy, BYJU, Testbook, YouTube (free prep)</td><td><span class="abroad-lim">No (India only)</span></td><td class="cost-cell">₹50K–₹2L</td><td>Highest job security. Pension. Social prestige. UPSC = most powerful career route in India.</td></tr>
+
+<tr><td class="num-col">6</td><td><div class="career-name">Clinical Psychologist</div></td><td>Mental health specialist, counselor, therapist</td><td class="roadmap-cell"><span class="step-pill">BA/BSc Psychology</span><span class="arrow-sep">→</span><span class="step-pill">MSc Psychology</span><span class="arrow-sep">→</span><span class="step-pill">MPhil Clinical Psych</span><span class="arrow-sep">→</span><span class="step-pill">RCI License</span><span class="arrow-sep">→</span><span class="step-pill">Practice</span></td><td class="colleges-cell">India: NIMHANS, TISS, Christ. Abroad: UCL, Stanford, Melbourne</td><td class="online-cell">IGNOU Psychology, Coursera Psychology (Yale)</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹2L–₹8L</td><td>Extremely future-proof. Human empathy required. Mental health boom globally – huge demand.</td></tr>
+
+<tr><td class="num-col">7</td><td><div class="career-name">Digital Marketing Manager</div></td><td>Marketing, brand promotion, advertising, SEO</td><td class="roadmap-cell"><span class="step-pill">Digital Marketing Cert</span><span class="arrow-sep">→</span><span class="step-pill">Job / Agency</span><span class="arrow-sep">→</span><span class="step-pill">MBA optional</span><span class="arrow-sep">→</span><span class="step-pill">Manager</span></td><td class="colleges-cell">India: MICA Ahmedabad, IIDE Mumbai. Abroad: Columbia, NYU, Northwestern</td><td class="online-cell">Google Digital Marketing Cert, Meta Blueprint, HubSpot, Coursera</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹20K–₹2L</td><td>High global demand. Note: AI is disrupting lower-level digital marketing; strategic roles safer.</td></tr>
+
+<tr><td class="num-col">8</td><td><div class="career-name">Supply Chain Manager</div></td><td>Logistics, operations, global trade management</td><td class="roadmap-cell"><span class="step-pill">MBA Supply Chain</span><span class="arrow-sep">→</span><span class="step-pill">CSCP Cert optional</span><span class="arrow-sep">→</span><span class="step-pill">Manager Roles</span></td><td class="colleges-cell">India: NITIE Mumbai, IIM, IIT Delhi. Abroad: MIT, Michigan, Penn State</td><td class="online-cell">edX Supply Chain, Coursera SCM (Rutgers, MIT), APICS online</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹10L</td><td>Growing field due to global trade complexity. Post-COVID made SCM critical to every industry.</td></tr>
+
+<tr><td class="num-col">9</td><td><div class="career-name">Airline Pilot (Commercial)</div></td><td>Aircraft pilot, aviation professional</td><td class="roadmap-cell"><span class="step-pill">DGCA Medical</span><span class="arrow-sep">→</span><span class="step-pill">Flight Training (200+ hrs)</span><span class="arrow-sep">→</span><span class="step-pill">Commercial Pilot License</span><span class="arrow-sep">→</span><span class="step-pill">Airline Type Rating</span><span class="arrow-sep">→</span><span class="step-pill">Airline Job</span></td><td class="colleges-cell">India: IGRUA Rae Bareli, CAE India, FTTI Gondia. Abroad: USA/EU Flight Schools (ATPL)</td><td class="online-cell">No full online training – flying hours mandatory</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹25L–₹60L</td><td>Cannot be replaced by AI (regulatory requirement for human pilots). Aviation rebounding strongly post-COVID.</td></tr>
+
+<tr><td class="num-col">10</td><td><div class="career-name">Merchant Navy Officer</div></td><td>Ship officer, marine operations, seafaring career</td><td class="roadmap-cell"><span class="step-pill">DNS Course</span><span class="arrow-sep">→</span><span class="step-pill">Sea Training</span><span class="arrow-sep">→</span><span class="step-pill">MMD Certification</span><span class="arrow-sep">→</span><span class="step-pill">4th Officer</span><span class="arrow-sep">→</span><span class="step-pill">Captain</span></td><td class="colleges-cell">India: IMU Chennai, Tolani Maritime, MERI Kolkata. Abroad: UK Maritime Schools, Singapore</td><td class="online-cell">No – sea time mandatory</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹5L–₹20L</td><td>High salary (₹50–120 LPA at sea). STCW globally recognized. True global career working on international vessels.</td></tr>
+
+<tr><td class="num-col">11</td><td><div class="career-name">Teacher / Professor</div></td><td>Teaching, education, academic research</td><td class="roadmap-cell"><span class="step-pill">B.Ed</span><span class="arrow-sep">→</span><span class="step-pill">CTET/TET</span><span class="arrow-sep">→</span><span class="step-pill">Teacher</span><span class="arrow-sep">→</span><span class="step-pill">M.Ed / PhD optional</span><span class="arrow-sep">→</span><span class="step-pill">Professor</span></td><td class="colleges-cell">India: DU, BHU, IGNOU, IITs, IIMs (for professors). Abroad: Oxford, Harvard, Melbourne</td><td class="online-cell">IGNOU B.Ed (distance), NET prep online, edX teaching certifications</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹50K–₹3L</td><td>Very stable career. Human connection + inspiration cannot be AI-replicated. International teaching demand rising.</td></tr>
+
+<tr><td class="num-col">12</td><td><div class="career-name">Entrepreneur / Business Owner</div></td><td>Start and scale own business ventures</td><td class="roadmap-cell"><span class="step-pill">Learn business/domain</span><span class="arrow-sep">→</span><span class="step-pill">Start Small Business</span><span class="arrow-sep">→</span><span class="step-pill">Scale & Fund</span></td><td class="colleges-cell">India: IIM incubation centers, NSRCEL, T-Hub, CIIE. Abroad: Y Combinator, Techstars (global)</td><td class="online-cell">Coursera Entrepreneurship, Founder's Academy, edX Startup programs</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹10K–₹5L</td><td>Unlimited income potential. AI is a tool for entrepreneurs, not a threat. Highest risk, highest reward.</td></tr>
+
+<tr><td class="num-col">13</td><td><div class="career-name">Data Analyst (Non-Coding Focus)</div></td><td>Business analysis, reporting, dashboarding</td><td class="roadmap-cell"><span class="step-pill">Learn Excel & Power BI</span><span class="arrow-sep">→</span><span class="step-pill">Certification</span><span class="arrow-sep">→</span><span class="step-pill">Analyst Job</span><span class="arrow-sep">→</span><span class="step-pill">Senior Analyst</span></td><td class="colleges-cell">India: ISI Kolkata, IIT, DU Stats. Abroad: MIT, Michigan (Stats programs)</td><td class="online-cell">Google Data Analytics Cert, Microsoft PL-300 (Power BI), Coursera IBM DA</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹20K–₹2L</td><td>Safe for next 20–30 years at strategic level. Tools change, but business judgment stays human. Note: partial IT proximity.</td></tr>
+
+<tr><td class="num-col">14</td><td><div class="career-name">Hospital Administration Manager</div></td><td>Hospital operations, healthcare management</td><td class="roadmap-cell"><span class="step-pill">B.Sc / MBBS / BDS</span><span class="arrow-sep">→</span><span class="step-pill">MHA (Master Health Admin)</span><span class="arrow-sep">→</span><span class="step-pill">Hospital Admin Residency</span><span class="arrow-sep">→</span><span class="step-pill">Hospital Admin</span></td><td class="colleges-cell">India: AIIMS MHA, TISS, IIHMR, IIHFWS Gurgaon. Abroad: Johns Hopkins, Michigan</td><td class="online-cell">Coursera Healthcare Admin (Johns Hopkins), IGNOU PGDHHM online</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹6L</td><td>Healthcare always needed. Aging populations globally driving hospital expansion. Very stable.</td></tr>
+
+<tr><td class="num-col">15</td><td><div class="career-name">Real Estate Manager</div></td><td>Property management, real estate development</td><td class="roadmap-cell"><span class="step-pill">MBA Real Estate / B.Arch</span><span class="arrow-sep">→</span><span class="step-pill">RERA certification</span><span class="arrow-sep">→</span><span class="step-pill">Property management roles</span><span class="arrow-sep">→</span><span class="step-pill">MRICS for global</span></td><td class="colleges-cell">India: RICS School (Amity), NICMAR, SP Jain. Abroad: NYU (Schack), Henley Business School</td><td class="online-cell">Online real estate courses; RICS online APC prep; RERA exam self-study</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹50K–₹5L</td><td>Growing field globally. Infrastructure boom in India. RICS internationally portable. Smart city demand rising.</td></tr>
+
+<tr><td class="num-col">16</td><td><div class="career-name">Defense Officer (Army / Navy / Air Force)</div></td><td>Military leadership, national defense roles</td><td class="roadmap-cell"><span class="step-pill">CDS / AFCAT / NDA exam</span><span class="arrow-sep">→</span><span class="step-pill">SSB Interview</span><span class="arrow-sep">→</span><span class="step-pill">Training Academy</span><span class="arrow-sep">→</span><span class="step-pill">Commission as Officer</span></td><td class="colleges-cell">India: NDA Khadakwasla, IMA Dehradun, OTA Chennai, INA Ezhimala, AFA Hyderabad</td><td class="online-cell">No – physical training mandatory</td><td><span class="abroad-lim">No (India)</span></td><td class="cost-cell">₹0 (Govt funded)</td><td>Highest prestige, free education, extraordinary perks. UN Peacekeeping missions provide global exposure.</td></tr>
+
+<tr><td class="num-col">17</td><td><div class="career-name">Aviation Management</div></td><td>Airport operations, airline management</td><td class="roadmap-cell"><span class="step-pill">MBA Aviation / BBA Aviation</span><span class="arrow-sep">→</span><span class="step-pill">Airport / Airline internship</span><span class="arrow-sep">→</span><span class="step-pill">Operations roles</span><span class="arrow-sep">→</span><span class="step-pill">Manager</span></td><td class="colleges-cell">India: IGRUA, UPES Dehradun, Amity Aviation, Indira Gandhi Institute. Abroad: Embry-Riddle (USA)</td><td class="online-cell">Online aviation management certs (Embry-Riddle, IATA training modules)</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹8L</td><td>Growing aviation sector in India and globally. Non-pilot airport/airline management is very stable.</td></tr>
+
+<tr><td class="num-col">18</td><td><div class="career-name">UX Designer (User Experience)</div></td><td>Design user interfaces, product experiences</td><td class="roadmap-cell"><span class="step-pill">UX Certification</span><span class="arrow-sep">→</span><span class="step-pill">Portfolio Projects</span><span class="arrow-sep">→</span><span class="step-pill">Junior UX Designer</span><span class="arrow-sep">→</span><span class="step-pill">Senior UX</span></td><td class="colleges-cell">India: IDC IIT Bombay, NID Ahmedabad. Abroad: Stanford d.school, RCA London, Parsons NY</td><td class="online-cell">Google UX Design Cert (Coursera), Interaction Design Foundation, NN/g UX courses</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹20K–₹2L</td><td>Creative/strategic UX safer than pure visual design. Note: partial digital skills area but not coding-heavy.</td></tr>
+
+<tr><td class="num-col">19</td><td><div class="career-name">Economist</div></td><td>Economic analysis, policy making, research</td><td class="roadmap-cell"><span class="step-pill">BA/BSc Economics</span><span class="arrow-sep">→</span><span class="step-pill">MA Economics (DSE/JNU)</span><span class="arrow-sep">→</span><span class="step-pill">RBI/IES/World Bank</span></td><td class="colleges-cell">India: DSE Delhi (#1), JNU Econ, ISI Kolkata, IGIDR Mumbai. Abroad: LSE, Chicago, MIT</td><td class="online-cell">Online economics degrees; Coursera Economics (Yale MicroMasters), IGNOU MA Econ</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹5L</td><td>High global demand at IMF, World Bank, ADB, OECD. PhD required for top international positions.</td></tr>
+
+<tr><td class="num-col">20</td><td><div class="career-name">Hotel Management</div></td><td>Hotel operations, hospitality, guest experience</td><td class="roadmap-cell"><span class="step-pill">BHM (NCHMCT JEE)</span><span class="arrow-sep">→</span><span class="step-pill">Industrial Training</span><span class="arrow-sep">→</span><span class="step-pill">Hotel Job</span><span class="arrow-sep">→</span><span class="step-pill">Department Head / GM</span></td><td class="colleges-cell">India: IHM Pusa, IHM Mumbai, Oberoi School. Abroad: EHL Switzerland, Les Roches, Glion</td><td class="online-cell">Online hospitality management – EHL, Cornell online executive education</td><td><span class="abroad-yes">Yes</span></td><td class="cost-cell">₹1L–₹6L</td><td>Global career. Indians highly recruited in Gulf, UK, Singapore. Human hospitality cannot be AI-replaced.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div><!-- end s2 -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 3 : Allied Health & Green Careers (10)          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-emoji">🌿</div>
+    <div class="section-info">
+      <h2>Allied Health & Green Specialties</h2>
+      <p>A focused view on 10 careers in allied healthcare, mental health, sustainability, trades, and public health — including specific colleges, online options, and income ranges. Particularly suited for those interested in hands-on, purpose-driven work.</p>
+    </div>
+    <div class="section-badge">Source: Allied Careers Research</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Career Field / Job Title</th>
+        <th>Short Roadmap</th>
+        <th>Good Colleges / Online Degrees</th>
+        <th>Abroad Possible?</th>
+        <th>Income (India)</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr><td class="num-col">1</td><td><div class="career-name">Nurse Practitioner / Advanced Nurse</div><span class="badge b-health">Healthcare</span></td><td class="roadmap-cell"><b>1.</b> BSc Nursing (4 yrs) or GNM Diploma (3 yrs) · <b>2.</b> Gain 1–2 yr hospital experience · <b>3.</b> MSc Nursing specialization (2 yrs) · <b>4.</b> Certifications in telehealth/palliative care · <b>Jobs:</b> Clinics, home care, ICU, specialist wards</td><td class="colleges-cell">AIIMS Delhi, CMC Vellore, JIPMER. <b>Online:</b> IGNOU BSc Nursing, Manipal Online MSc Nursing</td><td><span class="abroad-yes">Yes – US/Canada via NCLEX; extreme demand globally</span></td><td class="cost-cell">₹5–15 LPA<br><small style="color:var(--muted)">Abroad: $60–80K</small></td></tr>
+
+<tr><td class="num-col">2</td><td><div class="career-name">Mental Health Counselor / Therapist</div><span class="badge b-psych">Psychology</span></td><td class="roadmap-cell"><b>1.</b> MA Psychology / MSc Applied Psych (2 yrs) · <b>2.</b> Diploma in Counseling (1 yr) · <b>3.</b> 500+ hr supervised practice · <b>4.</b> RCI license (India) or licensure abroad · <b>Jobs:</b> Clinics, corporates, schools, online therapy</td><td class="colleges-cell">TISS Mumbai, NIMHANS Bangalore. <b>Online:</b> IGNOU MA Psychology, Amity Online MSc Psych</td><td><span class="abroad-yes">Yes – UK/Australia; global shortage of counselors</span></td><td class="cost-cell">₹4–12 LPA</td></tr>
+
+<tr><td class="num-col">3</td><td><div class="career-name">Sustainability / ESG Manager</div><span class="badge b-green">Sustainability</span></td><td class="roadmap-cell"><b>1.</b> MBA Sustainability / PGDM Green Business (1–2 yrs) · <b>2.</b> Certifications: GRI, ISO 14001, CFA ESG · <b>3.</b> 1 yr internship in CSR/ESG firms · <b>Jobs:</b> Corporates, NGOs, Big4 sustainability practice</td><td class="colleges-cell">IIM Lucknow (exec), TERI School Delhi. <b>Online:</b> UpGrad MBA Sustainable Management, Coursera Sustainability</td><td><span class="abroad-yes">Yes – Europe/Gulf; green jobs boom creating massive demand</span></td><td class="cost-cell">₹8–20 LPA</td></tr>
+
+<tr><td class="num-col">4</td><td><div class="career-name">HR / Talent Acquisition Specialist</div><span class="badge b-mgmt">Management</span></td><td class="roadmap-cell"><b>1.</b> MBA HR / PGDM (2 yrs via CAT) · <b>2.</b> Certifications: SHRM-CP, NLP practitioner · <b>3.</b> 1 yr recruitment experience · <b>Jobs:</b> MNCs, startups, HR consultancies, staffing firms</td><td class="colleges-cell">XLRI Jamshedpur, MDI Gurgaon, FMS Delhi. <b>Online:</b> Manipal PGP HR, Coursera SHRM Certification</td><td><span class="abroad-yes">Yes – USA/Dubai; hybrid work driving global HR needs</span></td><td class="cost-cell">₹6–18 LPA</td></tr>
+
+<tr><td class="num-col">5</td><td><div class="career-name">Vocational Trade Specialist (Electrician / Solar Installer)</div><span class="badge b-eng">Engineering</span></td><td class="roadmap-cell"><b>1.</b> ITI Diploma (1–2 yrs) via state ITI · <b>2.</b> Apprenticeship (1 yr) · <b>3.</b> Certifications: Solar PV Installer (NABCEP), EV Charging Technician · <b>Jobs:</b> Construction, solar energy, EV charging infrastructure</td><td class="colleges-cell">ITI Chennai, Govt polytechnics across India. <b>Online:</b> Skill India NSDC certs, NABCEP online prep</td><td><span class="abroad-yes">Yes – Australia/Germany; skilled migration programs actively seek this</span></td><td class="cost-cell">₹3–10 LPA<br><small style="color:var(--muted)">Abroad: ₹20–50 LPA</small></td></tr>
+
+<tr><td class="num-col">6</td><td><div class="career-name">Teacher (Commerce / Economics)</div><span class="badge b-edu">Education</span></td><td class="roadmap-cell"><b>1.</b> B.Ed (2 yrs) + CTET exam · <b>2.</b> State TET exam for state schools · <b>3.</b> 1 yr school experience · <b>4.</b> M.Ed for administrative/leadership roles · <b>Jobs:</b> Schools, coaching institutes, IB/Cambridge schools</td><td class="colleges-cell">DU, Annamalai University. <b>Online:</b> IGNOU B.Ed, UPenn Coursera Teaching Certificate</td><td><span class="abroad-yes">Yes – Gulf/SE Asia; teacher visas widely available in Middle East</span></td><td class="cost-cell">₹4–10 LPA<br><small style="color:var(--muted)">IB Schools: ₹8–25 LPA</small></td></tr>
+
+<tr><td class="num-col">7</td><td><div class="career-name">Environmental / Corporate Lawyer</div><span class="badge b-law">Law</span></td><td class="roadmap-cell"><b>1.</b> LLB (3 yrs) via CLAT/direct college · <b>2.</b> AIBE exam (All India Bar Examination) · <b>3.</b> 1 yr chamber internship/advocacy experience · <b>4.</b> LLM Environmental Law (1 yr) for specialization · <b>Jobs:</b> Law firms, compliance, green policy, corporate legal</td><td class="colleges-cell">NLSIU Bangalore, NLU Delhi. <b>Online:</b> OP Jindal Global LLB hybrid; Coursera environmental law</td><td><span class="abroad-yes">Yes – US/UK bar equivalency; international environmental firms</span></td><td class="cost-cell">₹5–15 LPA</td></tr>
+
+<tr><td class="num-col">8</td><td><div class="career-name">Sales / Business Development (Renewables / EV sector)</div><span class="badge b-mgmt">Management</span></td><td class="roadmap-cell"><b>1.</b> PGDM Sales Management (1 yr) · <b>2.</b> Certifications: Negotiation, CRM tools · <b>3.</b> 6 months field sales in solar/EV/clean energy · <b>Jobs:</b> Solar companies, EV manufacturers, clean energy startups (₹6–20 LPA + incentives)</td><td class="colleges-cell">SPJIMR, NMIMS. <b>Online:</b> IIMBx Sales Certificate, Coursera Sales courses</td><td><span class="abroad-yes">Yes – USA/Singapore; global clean energy sales roles</span></td><td class="cost-cell">₹6–20 LPA<br><small style="color:var(--muted)">+ incentives</small></td></tr>
+
+<tr><td class="num-col">9</td><td><div class="career-name">Public Health Administrator</div><span class="badge b-health">Healthcare</span></td><td class="roadmap-cell"><b>1.</b> MPH / MSc Public Health (2 yrs) · <b>2.</b> WHO epidemiology / FETP certifications · <b>3.</b> NGO / govt internship (NHM, WHO, ICMR) · <b>4.</b> Policy and program management roles · <b>Jobs:</b> Hospitals, state health depts, WHO, Gates Foundation</td><td class="colleges-cell">TISS Mumbai, AIIMS MPH, IIPH Hyderabad. <b>Online:</b> Johns Hopkins Coursera MPH, Amity Online</td><td><span class="abroad-yes">Yes – Canada/WHO; global health diplomacy roles</span></td><td class="cost-cell">₹7–15 LPA</td></tr>
+
+<tr><td class="num-col">10</td><td><div class="career-name">Occupational / Physiotherapy Therapist</div><span class="badge b-health">Healthcare</span></td><td class="roadmap-cell"><b>1.</b> BOT / BPT (4.5 yrs) · <b>2.</b> 6-month clinical internship · <b>3.</b> Certifications in Geriatric Rehab, Neuro OT, Sports Physio · <b>4.</b> Hospital, rehab center, wellness clinic, sports team · <b>Jobs:</b> Healthcare sector, aging population care facilities</td><td class="colleges-cell">CMC Vellore, Manipal, AIIMS. <b>Online:</b> IGNOU allied health certs; theory courses online</td><td><span class="abroad-yes">Yes – USA/Australia; rapidly aging populations driving demand</span></td><td class="cost-cell">₹4–12 LPA<br><small style="color:var(--muted)">Abroad: ₹30–80 LPA</small></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div><!-- end s3 -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 4 : Strategic Career Fields (7 broad fields)    -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-emoji">📊</div>
+    <div class="section-info">
+      <h2>Strategic Career Fields Overview</h2>
+      <p>A high-level strategic view of 7 major career domains with specific job roles, AI resistance factors, and global mobility. Use this as a bird's-eye comparison before drilling down into specific careers in other tables.</p>
+    </div>
+    <div class="section-badge">Source: Strategic Research Analysis</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Career Field</th>
+        <th>Target Job Roles</th>
+        <th>The Process (Roadmap)</th>
+        <th>Top Colleges & Online Options</th>
+        <th>AI Resistance Factor (Why Safe)</th>
+        <th>Global Mobility</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr><td><div class="career-name">Finance & Investment</div></td><td style="color:#b0b8cc;font-style:italic">Investment Banker · Portfolio Manager · CFA Charterholder · Actuary · CFO</td><td class="roadmap-cell"><span class="step-pill">Bachelor's (Commerce)</span><span class="arrow-sep">→</span><span class="step-pill">MBA Finance / CFA</span><span class="arrow-sep">→</span><span class="step-pill">Analyst Internship</span><span class="arrow-sep">→</span><span class="step-pill">Licensed Professional</span></td><td class="colleges-cell">IIMs, FMS Delhi, ISB, LSE (UK), Wharton.<br><b>Online:</b> CFA Institute self-study, NSE Academy, Coursera Finance</td><td><span class="scope-tag">High-stakes risk judgment</span><span class="scope-tag">Client trust & relationships</span><span class="scope-tag">Ethical responsibility</span><span class="scope-tag">Regulatory accountability</span></td><td><span class="abroad-yes">YES – Very High</span><br>London, NYC, Singapore, Dubai, Hong Kong</td></tr>
+
+<tr><td><div class="career-name">Legal Services</div></td><td style="color:#b0b8cc;font-style:italic">Corporate Lawyer · IP Lawyer · Arbitrator · Judge · Compliance Officer · Mediator</td><td class="roadmap-cell"><span class="step-pill">LLB 3 or 5 yrs</span><span class="arrow-sep">→</span><span class="step-pill">Bar Council Enrollment</span><span class="arrow-sep">→</span><span class="step-pill">Law Firm Associate</span><span class="arrow-sep">→</span><span class="step-pill">Specialization / LLM</span></td><td class="colleges-cell">NLUs, Symbiosis, Oxford, Harvard Law, NUS Singapore.<br><b>Online:</b> Coursera Specialized Law courses, Lawsikho, WIPO IP courses</td><td><span class="scope-tag">Complex moral judgment</span><span class="scope-tag">Ethical reasoning</span><span class="scope-tag">Courtroom advocacy</span><span class="scope-tag">Client counseling (human)</span></td><td><span class="abroad-cond">MODERATE</span><br>Licensing required per country (NY Bar, SQE, etc.)</td></tr>
+
+<tr><td><div class="career-name">Strategic Management</div></td><td style="color:#b0b8cc;font-style:italic">HR Director · Strategy Consultant · CEO · General Manager · Management Consultant</td><td class="roadmap-cell"><span class="step-pill">Any Bachelor's</span><span class="arrow-sep">→</span><span class="step-pill">CAT / GMAT</span><span class="arrow-sep">→</span><span class="step-pill">MBA / PGDM</span><span class="arrow-sep">→</span><span class="step-pill">Leadership Trainee</span><span class="arrow-sep">→</span><span class="step-pill">Senior Manager</span></td><td class="colleges-cell">XLRI, TISS, Harvard Business School, INSEAD, London Business School.<br><b>Online:</b> UpGrad MBA (IIM), EdX Wharton, IIM Calcutta Exec MBA online</td><td><span class="scope-tag">Leadership & vision</span><span class="scope-tag">Complex social influence</span><span class="scope-tag">Empathy & EQ</span><span class="scope-tag">Crisis management</span><span class="scope-tag">Stakeholder relations</span></td><td><span class="abroad-yes">YES – Very High</span><br>MBB, Big4, global MNCs recruit internationally</td></tr>
+
+<tr><td><div class="career-name">Healthcare Administration</div></td><td style="color:#b0b8cc;font-style:italic">Hospital Administrator · Public Health Officer · Healthcare Policy Analyst · Medical Director</td><td class="roadmap-cell"><span class="step-pill">B.Sc / MBBS / BDS</span><span class="arrow-sep">→</span><span class="step-pill">Master of Health Admin (MHA)</span><span class="arrow-sep">→</span><span class="step-pill">Residency / Internship</span><span class="arrow-sep">→</span><span class="step-pill">Admin or Policy Role</span></td><td class="colleges-cell">TISS Mumbai, IIHMR, AIIMS MHA, IIHFWS.<br><b>Online:</b> IGNOU PGDHHM, Coursera Healthcare Management (Johns Hopkins)</td><td><span class="scope-tag">Physical infrastructure mgmt</span><span class="scope-tag">Human-centric logistics</span><span class="scope-tag">Crisis healthcare response</span><span class="scope-tag">Patient advocacy</span></td><td><span class="abroad-yes">YES – Very High</span><br>US, UK, UAE, Singapore, Australia healthcare sectors</td></tr>
+
+<tr><td><div class="career-name">Psychology & Wellness</div></td><td style="color:#b0b8cc;font-style:italic">Clinical Psychologist · Psychiatrist · Counselor · Neuropsychologist · Sports Psychologist</td><td class="roadmap-cell"><span class="step-pill">B.A. Psychology</span><span class="arrow-sep">→</span><span class="step-pill">M.A. / M.Sc. Psychology</span><span class="arrow-sep">→</span><span class="step-pill">M.Phil / PhD Clinical</span><span class="arrow-sep">→</span><span class="step-pill">RCI License</span><span class="arrow-sep">→</span><span class="step-pill">Practice</span></td><td class="colleges-cell">NIMHANS Bangalore, TISS, DU, Christ University.<br><b>Online:</b> Amity Online Psychology, Monash University online (Australia), IGNOU MA Psych</td><td><span class="scope-tag">Deep emotional intelligence</span><span class="scope-tag">Human therapeutic alliance</span><span class="scope-tag">Intuitive assessment</span><span class="scope-tag">Ethical care relationships</span></td><td><span class="abroad-cond">YES (Licensure)</span><br>DClinPsy (UK), EPPP (USA), AHPRA (Aus)</td></tr>
+
+<tr><td><div class="career-name">Sustainability & Green Technology</div></td><td style="color:#b0b8cc;font-style:italic">ESG Consultant · Renewable Energy Engineer · Climate Policy Analyst · Chief Sustainability Officer</td><td class="roadmap-cell"><span class="step-pill">B.E. (Mechanical / Civil / Chem)</span><span class="arrow-sep">→</span><span class="step-pill">ESG / Renewable Cert</span><span class="arrow-sep">→</span><span class="step-pill">MBA Sustainability (optional)</span><span class="arrow-sep">→</span><span class="step-pill">Consultant / Analyst</span></td><td class="colleges-cell">IITs, TERI SAS Delhi, Stanford Sustainability, Lund Univ Sweden.<br><b>Online:</b> UN Global Compact courses, EdX Sustainability, Coursera CFA ESG Certificate</td><td><span class="scope-tag">Physical climate change navigation</span><span class="scope-tag">Interdisciplinary policy</span><span class="scope-tag">Complex stakeholder mgmt</span><span class="scope-tag">On-site engineering work</span></td><td><span class="abroad-yes">YES – Global Priority</span><br>EU, USA, UAE, Australia, Netherlands – leading sectors</td></tr>
+
+<tr><td><div class="career-name">Public Policy & Government</div></td><td style="color:#b0b8cc;font-style:italic">IAS / IPS / IFS · SSC CGL Officer · RBI Grade B · Railway Officer · Foreign Service</td><td class="roadmap-cell"><span class="step-pill">Any Bachelor's Degree</span><span class="arrow-sep">→</span><span class="step-pill">Competitive Exams (UPSC / SSC / IBPS)</span><span class="arrow-sep">→</span><span class="step-pill">Selection Training</span><span class="arrow-sep">→</span><span class="step-pill">Service / Posted</span></td><td class="colleges-cell">Central Universities, LBSNAA (IAS Academy), NDA, INA.<br><b>Online:</b> Vision IAS, Drishti IAS, Oliveboard, Unacademy – extensive free resources</td><td><span class="scope-tag">Democratic accountability</span><span class="scope-tag">Human governance required</span><span class="scope-tag">Political leadership</span><span class="scope-tag">Crisis response on ground</span></td><td><span class="abroad-lim">NO (India national service)</span><br>IFS exception: postings as diplomat globally</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div><!-- end s4 -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SECTION 5 : Emerging Frontier Careers (15 new)         -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-emoji">🚀</div>
+    <div class="section-info">
+      <h2>Emerging Frontier Careers</h2>
+      <p>15 additional high-growth careers not fully covered in the above tables — including Sports Management, Aviation Law, Forensic Science, Geospatial Science, and more. These are niche but extremely future-proof fields with rising demand.</p>
+    </div>
+    <div class="section-badge">Source: Additional Research</div>
+  </div>
+
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Career / Job Title</th>
+        <th>Category</th>
+        <th>Min. Education</th>
+        <th>Roadmap</th>
+        <th>Top Colleges (India)</th>
+        <th>Online Option</th>
+        <th>Abroad?</th>
+        <th>AI Risk</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr class="emerging-row"><td class="num-col">1</td><td><div class="career-name">Sports Manager / Sports Administrator</div></td><td><span class="badge b-sports">Sports</span></td><td>Any degree + PG Sports Mgmt</td><td class="roadmap-cell"><b>1.</b> Any bachelor's degree (Sports Science / Business preferred) · <b>2.</b> PG Diploma or MBA Sports Management · <b>3.</b> Intern with BCCI, JSW Sports, IMG Reliance, Pro Kabaddi, IPL franchises · <b>4.</b> Agent / GM / Marketing of sports team · <b>Income:</b> ₹5–30 LPA India; ₹50–200 LPA globally</td><td class="colleges-cell">LNCPE Gwalior (India's best sports science), Sports Authority of India, ISBM Pune, Amity Sports Mgmt</td><td class="ol-yes">✅ MBA Sports Management online (TISS online, Amity); FIFA Football Management MOOC</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">FIFA, ICC, NBA, Olympics – global sports administration highly mobile</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">2</td><td><div class="career-name">Forensic Scientist</div></td><td><span class="badge b-research">Research</span></td><td>BSc Forensic Science / Chemistry + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Forensic Science or Chemistry/Biology · <b>2.</b> MSc Forensic Science (CFSL, NFSU) · <b>3.</b> Join CFSL (Central Forensic Science Lab), FSL state labs, CBI forensics, DRDO · <b>4.</b> Private forensic consulting or expert witness testimony · <b>Income:</b> ₹4–18 LPA India; ₹50–100 LPA USA/UK</td><td class="colleges-cell">National Forensic Sciences University (NFSU – India's only dedicated forensic university), CFSL labs (training ground), Osmania University</td><td class="ol-part">⚠️ BSc Forensic Science at some IGNOU-affiliated colleges; Coursera forensic basics</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK, USA, Australia – crime labs, academic forensics; CRFP UK cert</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">3</td><td><div class="career-name">Geospatial / GIS Scientist</div></td><td><span class="badge b-research">Research</span></td><td>BSc Geography/Geomatics + PG GIS</td><td class="roadmap-cell"><b>1.</b> BSc Geography, Geology, or Civil Engineering · <b>2.</b> PG Diploma or MSc in Remote Sensing & GIS · <b>3.</b> ISRO, Survey of India, Smart Cities, Forest Survey, NATMO, city planning · <b>4.</b> GIS Analyst → Senior GIS Scientist · <b>Income:</b> ₹4–20 LPA India; ₹40–100 LPA abroad</td><td class="colleges-cell">IIRS Dehradun (ISRO institute – top), NRSC Hyderabad, IIT Bombay (Geoinformatics), Anna University</td><td class="ol-yes">✅ ESRI ArcGIS online certs; Coursera GIS (UC Davis); Google Earth Engine training free online</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA (USGS), EU, Australia – very strong for Smart Cities, defense, climate mapping</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">4</td><td><div class="career-name">Marine Biologist / Oceanographer</div></td><td><span class="badge b-research">Research</span></td><td>BSc Zoology/Marine Biology + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Marine Biology / Zoology / Botany · <b>2.</b> MSc Oceanography or Marine Science · <b>3.</b> Join NCPOR Goa, NIOT Chennai, NIO Goa, ICAR-CMFRI · <b>4.</b> PhD → International research (IOC-UNESCO, NOAA) · <b>Income:</b> ₹5–20 LPA India; ₹60–120 LPA abroad</td><td class="colleges-cell">National Institute of Oceanography (NIO Goa – top), NIOT Chennai, Cochin University of Science, Annamalai University Marine Science</td><td class="ol-part">⚠️ Theory online at IGNOU; Coursera Ocean Sciences (Duke, Scripps); fieldwork essential</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">NOAA USA, IOC-UNESCO, CSIRO Australia, MBARI – global labs hire</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">5</td><td><div class="career-name">Aviation / Aerospace Lawyer</div></td><td><span class="badge b-law">Law</span></td><td>LLB + LL.M. Air & Space Law</td><td class="roadmap-cell"><b>1.</b> LLB (5-yr NLU or 3-yr) + bar enrollment · <b>2.</b> LL.M. Air & Space Law (Leiden, McGill Canada – world's best) · <b>3.</b> Join DGCA India, ICAO, airline legal teams, aviation insurance firms · <b>4.</b> Aviation accident investigation, aircraft leasing law, drone regulation · <b>Income:</b> ₹8–25 LPA India; ₹60–200 LPA globally</td><td class="colleges-cell">NLU Delhi, NLU Jodhpur; LL.M.: McGill University Canada (world top for air law), Leiden University</td><td class="ol-part">⚠️ ICAO online training modules; air law short courses online; LL.M. requires physical campus</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">ICAO Montreal, Dubai, London – aviation law is truly global</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">6</td><td><div class="career-name">Nanotechnology Scientist / Engineer</div></td><td><span class="badge b-research">Research</span></td><td>BTech Material Science / Chemistry + MTech/MSc Nano</td><td class="roadmap-cell"><b>1.</b> BTech Material Science / Chemical / Physics engineering · <b>2.</b> MTech Nanotechnology or MSc Nanoscience · <b>3.</b> Join DRDO, DST labs, IIT research groups, Pharma (drug delivery nano-applications) · <b>4.</b> PhD → Industry or global research · <b>Income:</b> ₹6–25 LPA India; ₹60–150 LPA USA/EU</td><td class="colleges-cell">IIT Bombay (CRNTS), IIT Delhi (CeNSE), IIT Madras, IISc Bangalore (MEMS/Nano), VIT (Nano program)</td><td class="ol-part">⚠️ Coursera Nanotechnology (Duke); Nano101x online; lab work essential</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA (NIH), EU FP programs, South Korea, Japan – heavy investment in nano research</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">7</td><td><div class="career-name">Soil Scientist / Land Rehabilitation Expert</div></td><td><span class="badge b-agri">Agriculture</span></td><td>BSc Agriculture / Soil Science + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Agriculture or BSc Soil Science · <b>2.</b> MSc Soil Science via ICAR-AIEEA PG entrance · <b>3.</b> Join ICAR-NBSS&LUP, FAO, NRSA, state agriculture departments, mining rehabilitation · <b>4.</b> Land degradation assessment, carbon sequestration projects · <b>Income:</b> ₹5–18 LPA India; ₹50–100 LPA FAO/CGIAR international</td><td class="colleges-cell">IARI Delhi Pusa, ICAR-NBSS&LUP Nagpur, BHU Agri Science, TNAU Coimbatore</td><td class="ol-yes">✅ FAO soil learning platform; ICAR e-courses; some MSc Agriculture online via IGNOU</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">FAO, IUCN, CGIAR – land rehabilitation critical globally as desertification worsens</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">8</td><td><div class="career-name">Water Resource Engineer / Hydrologist</div></td><td><span class="badge b-eng">Engineering</span></td><td>BE Civil + MTech Water Resources</td><td class="roadmap-cell"><b>1.</b> BTech Civil Engineering · <b>2.</b> MTech Water Resources Engineering or MSc Hydrology via GATE · <b>3.</b> Join National Water Mission, CWRDM, World Bank water projects, CGWB, state irrigation depts · <b>4.</b> Water security consultant or climate adaptation role · <b>Income:</b> ₹5–22 LPA India; ₹50–120 LPA globally (water crisis drives massive demand)</td><td class="colleges-cell">IIT Roorkee (water resources – best India), NIT Warangal, IIT Madras Hydrology, CWRDM Kozhikode</td><td class="ol-yes">✅ WHYCOS hydrology online; IIT Roorkee NPTEL courses; UNESCO-IHE online hydrology programs</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">World Bank, UNDP, ADB water projects; Netherlands (IHE) – top global water institution</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">9</td><td><div class="career-name">Traditional Medicine Practitioner (Homeopathy / Unani / Siddha)</div></td><td><span class="badge b-health">Healthcare</span></td><td>BHMS / BUMS / BSS (5.5 yrs)</td><td class="roadmap-cell"><b>1.</b> NEET-UG → BHMS/BUMS/BSS (5.5 yrs) · <b>2.</b> AYUSH State Council registration · <b>3.</b> MD Homeopathy/Unani via AYUSH PG entrance for specialization · <b>4.</b> Wellness clinics, chronic disease management, integrative medicine centers · <b>Income:</b> ₹3–15 LPA India; growing in Germany, UK, USA wellness</td><td class="colleges-cell">National Homeopathy Institute Kolkata (NHI – govt best), Government Unani College Hyderabad, Govt Siddha Medical College Chennai (Govt Siddha – best)</td><td class="ol-no">❌ Clinical mandatory; WCCM diplomate for international recognition</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Germany, UK, Switzerland – integrative medicine growing; NAMA USA route</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">10</td><td><div class="career-name">Museum Curator / Heritage Conservation Specialist</div></td><td><span class="badge b-edu">Education</span></td><td>BA History / Archaeology + MA + PGDCM</td><td class="roadmap-cell"><b>1.</b> BA History, Archaeology, Art History · <b>2.</b> MA History or Archaeology or PG Diploma in Conservation & Museology · <b>3.</b> Join ASI (Archaeological Survey of India), State museums, INTACH, UNESCO Heritage projects · <b>4.</b> Curator → Senior Curator → Museum Director · <b>Income:</b> ₹4–15 LPA India; ₹30–80 LPA abroad (museums pay well internationally)</td><td class="colleges-cell">Faculty of Fine Arts BHU, MSU Baroda (Museology), Calcutta University (Archaeology), ASI training programs, NMI training</td><td class="ol-yes">✅ Coursera Art Conservation (Yale, Getty Museum online); UNESCO heritage management e-learning</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">British Museum, Smithsonian, Louvre, UNESCO World Heritage management roles</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">11</td><td><div class="career-name">Space Policy Analyst / Space Law Expert</div></td><td><span class="badge b-law">Law</span></td><td>LLB + LL.M. Space Law / MS Space Policy</td><td class="roadmap-cell"><b>1.</b> LLB or Engineering degree (Aerospace) · <b>2.</b> LL.M. Space Law (Leiden, McGill) or MS Space Policy (International Space University) · <b>3.</b> Join ISRO legal, DOS, UNOOSA, IAF think tanks, satellite operators · <b>4.</b> Space debris regulation, satellite licensing, commercial space law · <b>Income:</b> ₹8–25 LPA India; ₹60–200 LPA globally (niche but exploding)</td><td class="colleges-cell">Leiden University (space law – world top), International Space University (France); IIT Bombay Aerospace for base</td><td class="ol-yes">✅ UNOOSA online space law courses; ISU online modules; Coursera space policy intro</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Fastest growing legal niche as SpaceX, OneWeb, ISRO commercialization accelerates</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">12</td><td><div class="career-name">Rehabilitation Counselor / Disability Specialist</div></td><td><span class="badge b-psych">Psychology</span></td><td>BSW / BA Psych + M.Sc Rehabilitation / RCI</td><td class="roadmap-cell"><b>1.</b> BA Psychology or BSW · <b>2.</b> MSc Rehabilitation Science or PG Diploma in Rehabilitation (RCI-approved) · <b>3.</b> RCI registration as Rehabilitation Professional · <b>4.</b> Join NIMH, NRHM, District Disability Rehabilitation Centers, NGOs, international disability agencies · <b>Income:</b> ₹3–15 LPA India; ₹30–70 LPA abroad</td><td class="colleges-cell">NIMHANS Bangalore, Ali Yavar Jung National Institute Mumbai (AYJNISHD), NISH Kerala, SVNirman</td><td class="ol-part">⚠️ RCI exam self-study; some online modules; clinical internship essential</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">UK, Australia, Canada, USA – UN CRPD implementation creating massive demand</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">13</td><td><div class="career-name">Fashion Designer (Textile / Apparel)</div></td><td><span class="badge b-arch">Architecture</span></td><td>B.Des Fashion Design (4 yrs)</td><td class="roadmap-cell"><b>1.</b> NIFT entrance / NID entrance / CEED → B.Des Fashion Design (4 yrs) · <b>2.</b> Internship at fashion house or textile company → Build portfolio · <b>3.</b> Join Fabindia, Raymond, Manyavar, Sabyasachi, Manish Malhotra, export houses · <b>4.</b> M.Des or specialization abroad – Parsons, London College of Fashion · <b>Income:</b> ₹3–20 LPA employed; unlimited if independent/brand</td><td class="colleges-cell">NIFT (all campuses – top govt), NID Ahmedabad, Pearl Academy, Symbiosis Institute of Design</td><td class="ol-part">⚠️ CLO 3D virtual fashion design online; Coursera fashion basics; but hands-on essential</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Italy, France, UK, USA – portfolio-based hiring; WGSN trend analysis roles</small></td><td class="risk-low">Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">14</td><td><div class="career-name">Urban Agriculture / Vertical Farming Expert</div></td><td><span class="badge b-agri">Agriculture</span></td><td>BSc Agriculture / Horticulture + PG Urban Agri</td><td class="roadmap-cell"><b>1.</b> BSc Horticulture / Agriculture · <b>2.</b> PG in Controlled Environment Agriculture or Urban Farming · <b>3.</b> Join urban farming startups (Letcetra, Triton Foodworks), FPOs, smart city food systems, food security programs · <b>4.</b> Hydroponics & Aeroponics specialist, vertical farm manager · <b>Income:</b> ₹3–15 LPA India; ₹40–100 LPA abroad (Netherlands, UAE, Singapore lead)</td><td class="colleges-cell">IARI Delhi (horticulture), TNAU Coimbatore, NBHM, state AUs; Wageningen University (Netherlands – world's best for this)</td><td class="ol-yes">✅ Wageningen University online courses (top global); FAO urban agriculture online; Coursera food system sustainability</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">Netherlands, UAE, Singapore – leading countries in vertical/urban farming globally</small></td><td class="risk-vlow">Very Low</td></tr>
+
+<tr class="emerging-row"><td class="num-col">15</td><td><div class="career-name">Bioinformatics Scientist (Non-coding biology focus)</div></td><td><span class="badge b-research">Research</span></td><td>BSc Bioinformatics / Biology + MSc</td><td class="roadmap-cell"><b>1.</b> BSc Bioinformatics or BSc Biotechnology/Computer Science · <b>2.</b> MSc Bioinformatics or Computational Biology · <b>3.</b> ICMR, CSIR (CDFD, CCMB), Biocon, pharma research, ICAR genomics · <b>4.</b> PhD → International genomics/proteomics research · <b>Income:</b> ₹5–25 LPA India; ₹60–150 LPA USA/EU</td><td class="colleges-cell">IISc Bangalore, IIT Bombay/Delhi/Madras (Bioinformatics), CCMB Hyderabad, University of Hyderabad</td><td class="ol-yes">✅ Bioinformatics Specialization – Coursera (UCSD); MIT OpenCourseWare Computational Biology; Rosalind online platform</td><td><span class="abroad-yes">Yes</span><br><small style="color:var(--muted)">USA (NIH, pharma), UK (Wellcome Sanger), EU – genomics revolution driving demand</small></td><td class="risk-low">Low</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div><!-- end s5 -->
+
+</div><!-- end content-area -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--                       FOOTER                             -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <p><span>Future-Proof Career Atlas</span> — Compiled from multiple research sources · India-centric with global pathways</p>
+  <p style="margin-top:6px;">IT/Software careers excluded by design · AI resistance ratings based on 2025–2035 projections · Income figures are indicative ranges</p>
+  <p style="margin-top:8px;color:#444;">Use the navigation tabs above to switch between research views · All roadmaps designed for Indian students with global pathways noted</p>
+</footer>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
